@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="InternFlow helps students discover internships, filter by domain, and save roles to revisit. Discover opportunities. Build your future.">
+  <meta name="theme-color" content="#F7F8FC">
+  <title>InternFlow — Discover opportunities. Build your future.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233446C5'/%3E%3Cpath d='M9 16h10M15 11l5 5-5 5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#opportunities">Skip to internships</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-bar" id="header-bar">
+      <a class="logo" href="#top">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" fill="currentColor"></rect>
+          <path d="M9 16h10M15 11l5 5-5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>InternFlow</span>
+      </a>
+
+      <nav id="site-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#opportunities" data-nav>Explore Internships</a></li>
+          <li><a href="#resources" data-nav>Career Resources</a></li>
+          <li><a href="#about" data-nav>About</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn btn-primary sign-in" id="sign-in-btn" data-action="open-signin">Sign In</button>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+        <span class="visually-hidden" id="nav-toggle-label">Open menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Internship discovery</p>
+          <h1 id="hero-title">Find the Internship That Moves You Forward.</h1>
+          <p class="hero-lead">Explore exciting opportunities, discover new skills, and take your first step towards your dream career.</p>
+
+          <form id="hero-form" class="search-bar" role="search" aria-label="Search internships">
+            <div class="search-input-wrap">
+              <span class="search-leading" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="6.5"></circle>
+                  <path d="M16 16.5L20 20.5"></path>
+                </svg>
+              </span>
+              <label class="visually-hidden" for="hero-search">Search by role, company, or keyword</label>
+              <input id="hero-search" name="q" type="search" placeholder="Search by role, company, or keyword..." autocomplete="off" enterkeyhint="search" disabled>
+              <button type="button" id="hero-clear" class="icon-btn" data-action="clear-search" data-target="hero-search" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M6 6l12 12M18 6L6 18"></path>
+                </svg>
+                <span class="visually-hidden">Clear search</span>
+              </button>
+            </div>
+            <button type="submit" id="hero-submit" class="btn btn-primary" disabled>Search</button>
+          </form>
+          <p id="hero-feedback" class="hero-feedback" aria-hidden="true"></p>
+
+          <ul class="stats">
+            <li>
+              <strong>120+</strong>
+              <span>Opportunities</span>
+            </li>
+            <li>
+              <strong>50+</strong>
+              <span>Companies</span>
+            </li>
+            <li>
+              <strong>15+</strong>
+              <span>Domains</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-orb hero-visual-orb-one"></div>
+          <div class="hero-visual-orb hero-visual-orb-two"></div>
+          <div class="hero-dashboard">
+            <div class="hero-dashboard-top">
+              <div class="hero-dashboard-brand">
+                <span class="hero-dashboard-mark">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10h8M9 6l4 4-4 4"></path>
+                  </svg>
+                </span>
+                <span>InternFlow</span>
+              </div>
+              <div class="hero-dashboard-tools"><span></span><span></span><span></span></div>
+            </div>
+            <div class="hero-dashboard-body">
+              <div class="hero-dashboard-heading">
+                <div>
+                  <p class="hero-dashboard-eyebrow">Your next move</p>
+                  <p class="hero-dashboard-title">Explore roles</p>
+                </div>
+                <span class="new-opportunities"><i></i>New Opportunities</span>
+              </div>
+              <article class="featured-opportunity">
+                <div class="opportunity-company">
+                  <span class="company-mark company-mark-north">N</span>
+                  <span class="preview-company-copy"><strong>Northstar Studio</strong><small>Design &amp; Product</small></span>
+                  <svg class="opportunity-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <h3>Product Design Intern</h3>
+                <p class="opportunity-meta">Remote <span></span> Flexible schedule</p>
+                <div class="opportunity-tags"><span>UI/UX</span><span>Figma</span><span>Portfolio</span></div>
+                <div class="opportunity-divider"></div>
+                <div class="opportunity-foot">
+                  <div class="company-avatar-stack">
+                    <span class="company-mark company-mark-north">N</span>
+                    <span class="company-mark company-mark-fern">F</span>
+                    <span class="company-mark company-mark-lumen">L</span>
+                  </div>
+                  <span>Thoughtful teams, real projects</span>
+                </div>
+              </article>
+              <div class="secondary-opportunity">
+                <span class="company-mark company-mark-fern">F</span>
+                <span class="secondary-opportunity-copy"><strong>Frontend Developer Intern</strong><small>Fern &amp; Co. <i></i> Hybrid</small></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="application-toast">
+            <span class="application-toast-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12 4 4L19 6"></path>
+              </svg>
+            </span>
+            <span><strong>Application Successful</strong><small>Your next step is underway.</small></span>
+          </div>
+          <div class="opportunity-note">
+            <span class="opportunity-note-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"></path>
+                <path d="m19 14 1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14Z"></path>
+              </svg>
+            </span>
+            <span><strong>Your next opportunity awaits</strong><small>Take the first step at your own pace.</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section page-section opportunities-section" id="opportunities" tabindex="-1" aria-labelledby="opportunities-title">
+      <div class="container">
+        <div class="section-head page-intro directory-intro">
+          <p class="eyebrow">The internship board</p>
+          <h2 id="opportunities-title">Explore Opportunities</h2>
+          <p class="section-sub">Find internships that match your interests and career goals.</p>
+        </div>
+
+        <form id="filter-form" class="toolbar" hidden>
+          <div class="field search-field" id="search-field">
+            <label for="listing-search">Search</label>
+            <div class="search-input-wrap">
+              <span class="search-leading" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="6.5"></circle>
+                  <path d="M16 16.5L20 20.5"></path>
+                </svg>
+              </span>
+              <input id="listing-search" type="search" placeholder="Search by role, company, or keyword..." autocomplete="off" enterkeyhint="search">
+              <button type="button" id="listing-clear" class="icon-btn" data-action="clear-search" data-target="listing-search" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M6 6l12 12M18 6L6 18"></path>
+                </svg>
+                <span class="visually-hidden">Clear search</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field" id="domain-field">
+            <label for="domain-filter">Domain</label>
+            <div class="select-wrap">
+              <select id="domain-filter">
+                <option value="all">All Domains</option>
+                <option value="Web Development">Web Development</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+                <option value="Java Development">Java Development</option>
+                <option value="Digital Marketing">Digital Marketing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="view-label">Show</span>
+            <div class="segment" role="group" aria-labelledby="view-label">
+              <button type="button" id="view-all" aria-pressed="true">All</button>
+              <button type="button" id="view-saved" aria-pressed="false">
+                Saved
+                <span class="count-pill" id="saved-count">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field field-action">
+            <span class="field-label" aria-hidden="true">Reset</span>
+            <button type="button" class="btn btn-ghost" id="clear-filters" data-action="clear-filters" disabled>Clear filters</button>
+          </div>
+        </form>
+
+        <div id="active-filters" class="active-filters" hidden></div>
+        <p id="result-count" class="result-count" tabindex="-1" aria-live="polite" aria-atomic="true">Loading internships.</p>
+        <div id="board" class="card-grid" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <section class="section page-section resources-section" id="resources" tabindex="-1" aria-labelledby="resources-title">
+      <div class="container">
+        <div class="resources-intro page-intro">
+          <div class="resources-intro-copy">
+            <p class="eyebrow">The career playbook</p>
+            <h2 id="resources-title">Career Resources</h2>
+            <p class="section-sub">Everything you need to prepare, present your skills, and make smarter career decisions.</p>
+          </div>
+          <p class="resources-intro-note"><strong>Make every step count.</strong> Use these quick guides to move from first look to confident decision.</p>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card" aria-labelledby="resource-listings-title">
+            <div class="resource-card-top">
+              <div class="resource-card-meta">
+                <span class="resource-number">01</span>
+                <span class="resource-label">Read with intent</span>
+              </div>
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"></path>
+                  <path d="M16 3h5v5M10 14 21 3M7 8h5M7 12h2M7 16h2"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 id="resource-listings-title">Decode Internship Listings</h3>
+            <p class="resource-summary">Look beyond the title to understand what the role actually asks of you.</p>
+            <ol class="resource-steps">
+              <li><span class="step-number">01</span><p><strong>Find the work.</strong> Highlight day-to-day responsibilities and the outcome you would own.</p></li>
+              <li><span class="step-number">02</span><p><strong>Sort the skills.</strong> Separate must-haves from nice-to-haves; match each must-have to something you have learned or built.</p></li>
+              <li><span class="step-number">03</span><p><strong>Check the terms.</strong> Note stipend, duration, work mode, location, and application deadline. Ask about anything unclear.</p></li>
+            </ol>
+            <div class="resource-tip">
+              <span class="resource-tip-label">Quick check</span>
+              <p>If a listing says “flexible hours,” ask how many hours a week interns typically work.</p>
+            </div>
+          </article>
+          <article class="resource-card" aria-labelledby="resource-portfolio-title">
+            <div class="resource-card-top">
+              <div class="resource-card-meta">
+                <span class="resource-number">02</span>
+                <span class="resource-label">Show your thinking</span>
+              </div>
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                  <path d="M8 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 id="resource-portfolio-title">Build a Strong Portfolio</h3>
+            <p class="resource-summary">Make it easy for a reviewer to see your skills in action—not just read a list of them.</p>
+            <ol class="resource-steps">
+              <li><span class="step-number">01</span><p><strong>Choose relevant work.</strong> Lead with 2–3 projects that fit the role and say exactly what you contributed.</p></li>
+              <li><span class="step-number">02</span><p><strong>Make projects reviewable.</strong> Pin tidy GitHub repositories with a useful README, setup steps, screenshots, and key technical choices.</p></li>
+              <li><span class="step-number">03</span><p><strong>Show the result.</strong> Add a live demo for apps or a short case study with visuals and design decisions for UI/UX work.</p></li>
+            </ol>
+            <div class="resource-tip">
+              <span class="resource-tip-label">Make it concrete</span>
+              <p>Swap “built a website” for “built a responsive event finder; designed the filters and tested it on mobile.”</p>
+            </div>
+          </article>
+          <article class="resource-card" aria-labelledby="resource-interviews-title">
+            <div class="resource-card-top">
+              <div class="resource-card-meta">
+                <span class="resource-number">03</span>
+                <span class="resource-label">Prepare with purpose</span>
+              </div>
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="m3 7 9 6 9-6M8 3v2M16 3v2"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 id="resource-interviews-title">Prepare for Applications &amp; Interviews</h3>
+            <p class="resource-summary">A little targeted preparation helps your application feel clear, specific, and confident.</p>
+            <ol class="resource-steps">
+              <li><span class="step-number">01</span><p><strong>Tailor your resume.</strong> Put relevant coursework and projects first; use clear action verbs and evidence of what changed or worked.</p></li>
+              <li><span class="step-number">02</span><p><strong>Write a focused message.</strong> Name the role, share why it fits, link one relevant project, and proofread the recipient and links.</p></li>
+              <li><span class="step-number">03</span><p><strong>Practice out loud.</strong> Prepare for “Tell me about yourself,” a project challenge, and role-related technical basics. Explain your thinking calmly.</p></li>
+            </ol>
+            <div class="resource-tip">
+              <span class="resource-tip-label">Message starter</span>
+              <p>“Hi [Name], I’m applying for [role] because [specific fit]. My [project] shows [relevant skill]: [link]. Thank you for your time.”</p>
+            </div>
+          </article>
+          <article class="resource-card" aria-labelledby="resource-choice-title">
+            <div class="resource-card-top">
+              <div class="resource-card-meta">
+                <span class="resource-number">04</span>
+                <span class="resource-label">Choose what helps you grow</span>
+              </div>
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <circle cx="12" cy="12" r="1"></circle>
+                  <path d="m16 8 4-4M17 4h3v3"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 id="resource-choice-title">Choose the Right Internship</h3>
+            <p class="resource-summary">The best fit is a place where you can contribute, get support, and keep learning.</p>
+            <ol class="resource-steps">
+              <li><span class="step-number">01</span><p><strong>Ask about support.</strong> Who will mentor you, review your work, and help when you get stuck?</p></li>
+              <li><span class="step-number">02</span><p><strong>Look for real learning.</strong> Ask what project interns own, which skills they practice, and how the team gives feedback.</p></li>
+              <li><span class="step-number">03</span><p><strong>Check the day-to-day fit.</strong> Compare team culture, schedule, work mode, and growth options—not just the company name.</p></li>
+            </ol>
+            <div class="resource-tip">
+              <span class="resource-tip-label">Ask in the conversation</span>
+              <p>“What would a successful first month look like, and how would I get feedback on my work?”</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section page-section about-section" id="about" tabindex="-1" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-hero page-intro">
+          <div class="about-hero-copy">
+            <p class="eyebrow">About InternFlow</p>
+            <h2 id="about-title">A clearer first step into your career.</h2>
+            <p class="about-hero-lead">Finding an internship should feel like a path you can explore—not a maze you have to figure out alone.</p>
+            <a class="about-hero-link" href="#opportunities">
+              Explore opportunities
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+          <div class="about-hero-art" aria-hidden="true">
+            <div class="about-orbit about-orbit-outer"></div>
+            <div class="about-orbit about-orbit-inner"></div>
+            <div class="about-orbit-core">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 16h10M15 11l5 5-5 5"></path>
+                <circle cx="16" cy="16" r="14"></circle>
+              </svg>
+            </div>
+            <span class="about-orbit-label about-orbit-label-top">Discover</span>
+            <span class="about-orbit-label about-orbit-label-right">Explore</span>
+            <span class="about-orbit-label about-orbit-label-bottom">Grow</span>
+            <div class="about-art-note">
+              <span class="about-art-note-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"></path>
+                  <path d="m19 14 1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14Z"></path>
+                </svg>
+              </span>
+              <span><strong>Your next step, in reach.</strong><small>Explore what could be possible.</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-story-grid">
+          <article class="about-story-card">
+            <span class="about-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 7v14M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13h-5a4 4 0 0 0-4 3 4 4 0 0 0-4-3H3Z"></path>
+              </svg>
+            </span>
+            <p class="about-card-kicker">Where it began</p>
+            <h3>Our Story</h3>
+            <p>InternFlow was created to make internship discovery easier, more transparent, and more accessible for students. We bring opportunities and practical guidance together, so finding a place to begin feels less like guesswork.</p>
+          </article>
+          <article class="about-story-card about-mission-card">
+            <span class="about-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="6"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <path d="m16.2 7.8 4.3-4.3M17 3.5h3.5V7"></path>
+              </svg>
+            </span>
+            <p class="about-card-kicker">What moves us</p>
+            <h3>Our Mission</h3>
+            <p>We help students discover meaningful opportunities, showcase their potential, and take their first steps toward successful careers—one considered choice at a time.</p>
+          </article>
+        </div>
+
+        <div class="about-beliefs">
+          <div class="about-section-heading">
+            <p class="eyebrow">The principles behind the platform</p>
+            <h2>What We Believe</h2>
+            <p>Early career decisions should open doors, build confidence, and leave students better informed.</p>
+          </div>
+          <div class="about-belief-grid">
+            <article class="about-belief-card">
+              <span class="about-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"></path>
+                </svg>
+              </span>
+              <h3>Equal Opportunities</h3>
+              <p>Every student deserves access to career opportunities and a fair chance to explore what comes next.</p>
+            </article>
+            <article class="about-belief-card">
+              <span class="about-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6M10 22h4M15 14c.5-.5 1-1.3 1.5-2a6 6 0 1 0-9 0c.5.7 1 1.5 1.5 2 .3.4.5.7.5 1h5c0-.3.2-.6.5-1Z"></path>
+                </svg>
+              </span>
+              <h3>Growth Through Experience</h3>
+              <p>Real-world projects, useful feedback, and room to try build practical skills and confidence over time.</p>
+            </article>
+            <article class="about-belief-card">
+              <span class="about-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"></path>
+                </svg>
+              </span>
+              <h3>Smarter Choices</h3>
+              <p>Clear information helps students compare opportunities, ask better questions, and choose what fits their goals.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="about-why">
+          <div class="about-why-intro">
+            <p class="eyebrow">A useful place to begin</p>
+            <h2>Why InternFlow?</h2>
+            <p>From the first search to the shortlist you return to, the essentials stay in one clear, student-friendly place.</p>
+          </div>
+          <div class="about-feature-grid">
+            <article class="about-feature">
+              <span class="about-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-4-4"></path>
+                </svg>
+              </span>
+              <div><h3>Discover internships</h3><p>Explore roles across different domains and see where your interests might lead.</p></div>
+            </article>
+            <article class="about-feature">
+              <span class="about-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"></path>
+                </svg>
+              </span>
+              <div><h3>Search and filter</h3><p>Use keywords and domain filters together to focus on roles that fit your interests.</p></div>
+            </article>
+            <article class="about-feature">
+              <span class="about-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <path d="M14 2v6h6M8 13h8M8 17h6"></path>
+                </svg>
+              </span>
+              <div><h3>Understand the details</h3><p>Review responsibilities, skills, location, duration, and stipend before deciding to apply.</p></div>
+            </article>
+            <article class="about-feature">
+              <span class="about-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </span>
+              <div><h3>Save roles for later</h3><p>Keep interesting internships in your saved list and come back when you are ready.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="about-cta">
+          <div>
+            <p class="about-cta-kicker">A small step can open a new path</p>
+            <h2>Your journey doesn't start after graduation. It starts here.</h2>
+          </div>
+          <a class="btn btn-primary" href="#opportunities">
+            Explore Internships
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="#top">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="8" fill="currentColor"></rect>
+            <path d="M9 16h10M15 11l5 5-5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>InternFlow</span>
+        </a>
+        <p class="footer-tag">Discover opportunities. Build your future.</p>
+        <p class="footer-description">We help students find meaningful internships and take confident first steps into the world of work.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <h2>Quick Links</h2>
+        <ul class="footer-links">
+          <li><a href="#opportunities">Internships</a></li>
+          <li><a href="#resources">Career Resources</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#opportunities" data-action="show-saved">Saved Internships</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2>Contact</h2>
+        <a class="footer-email" href="mailto:hello@internflow.example">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+          </svg>
+          hello@internflow.example
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <div class="footer-legal">
+        <p>Copyright © 2026 InternFlow. All rights reserved.</p>
+        <p>Listings are sample opportunities for demonstration.</p>
+      </div>
+      <a class="footer-back-top" href="#top" data-action="back-to-top">
+        <span>Back to Top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M12 19V5M5 12l7-7 7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <div class="modal" id="details-modal" hidden>
+    <div class="modal-backdrop" id="details-backdrop"></div>
+    <div class="modal-dialog" id="details-dialog" role="dialog" aria-modal="true" aria-labelledby="details-title" tabindex="-1">
+      <div class="modal-head">
+        <div class="modal-identity">
+          <div class="avatar avatar-lg" id="detail-initials" aria-hidden="true"></div>
+          <div>
+            <p class="company-name" id="detail-company"></p>
+            <h2 id="details-title">Internship details</h2>
+          </div>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="details-close" data-action="close-modal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+          <span class="visually-hidden">Close internship details</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <dl class="detail-grid">
+          <div>
+            <dt>Domain</dt>
+            <dd id="detail-domain"></dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd id="detail-location"></dd>
+          </div>
+          <div>
+            <dt>Type</dt>
+            <dd id="detail-type"></dd>
+          </div>
+          <div>
+            <dt>Duration</dt>
+            <dd id="detail-duration"></dd>
+          </div>
+          <div>
+            <dt>Stipend</dt>
+            <dd id="detail-stipend"></dd>
+          </div>
+          <div>
+            <dt>Posted</dt>
+            <dd><time id="detail-posted"></time></dd>
+          </div>
+        </dl>
+        <h3>About this role</h3>
+        <p id="detail-description"></p>
+        <h3>Skills you will use</h3>
+        <ul id="detail-skills" class="skill-list"></ul>
+      </div>
+      <div class="modal-foot">
+        <p class="demo-label" id="apply-demo-label">Demo action. Applying here does not submit a real application.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="detail-save" data-action="save" data-id="">
+            <span class="bookmark-icon"></span>
+            <span class="bookmark-label">Save</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="apply-btn" data-action="apply">Apply Now</button>
+        </div>
+        <p id="apply-note" class="demo-note" role="status" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="signin-modal" hidden>
+    <div class="modal-backdrop" id="signin-backdrop"></div>
+    <div class="modal-dialog modal-dialog-sm" id="signin-dialog" role="dialog" aria-modal="true" aria-labelledby="signin-title" tabindex="-1">
+      <div class="modal-head">
+        <h2 id="signin-title">Sign in</h2>
+        <button type="button" class="icon-btn modal-close" id="signin-close" data-action="close-signin">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+          <span class="visually-hidden">Close sign in dialog</span>
+        </button>
+      </div>
+      <form id="signin-form" class="modal-body signin-form">
+        <p class="demo-label">Demo action. InternFlow does not create an account or store this password.</p>
+        <div class="field">
+          <label for="signin-email">Email</label>
+          <input id="signin-email" name="email" type="email" autocomplete="email" required inputmode="email">
+        </div>
+        <div class="field">
+          <label for="signin-password">Password</label>
+          <input id="signin-password" name="password" type="password" autocomplete="current-password" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Continue</button>
+        <p id="signin-success" class="demo-note" role="status" hidden>Signed in for this demo session. No account was created.</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">InternFlow needs JavaScript to load internship listings in this browser.</p>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
