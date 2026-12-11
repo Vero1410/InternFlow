@@ -137,14 +137,6 @@ Through this internship project, I gained practical experience in:
 - Organizing frontend project files.
 - Using Git and GitHub for version control and project management.
 
-## 🔮 Future Enhancements
-
-- Backend integration for dynamic internship listings.
-- REST API integration.
-- Advanced internship search and filtering.
-- User authentication and personalized features.
-- Internship application tracking.
-
   ## 🌐 Live Demo
 
 Explore the deployed version of **InternFlow**:
@@ -152,13 +144,6 @@ Explore the deployed version of **InternFlow**:
 🔗 **[Visit InternFlow – Live Website](https://vero1410.github.io/InternFlow/)**
 
 The project is deployed using **GitHub Pages** and is accessible directly through your browser.
-
-## 📌 Project Information
-
-- **Project Name:** InternFlow
-- **Project Type:** Internship Project
-- **Technologies:** HTML, CSS, JavaScript
-
 ---
 
 *Developed with dedication as part of my internship learning journey.*
