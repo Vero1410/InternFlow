@@ -20,6 +20,8 @@ The project demonstrates practical implementation of HTML, CSS, and JavaScript, 
 - **Organized Content:** Distinct content sections for easier navigation.
 - **User-Friendly Experience:** Clean layouts and intuitive browsing.
 
+## Task 1 — Responsive Internship Board
+
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
@@ -150,14 +152,6 @@ Explore the deployed version of **InternFlow**:
 🔗 **[Visit InternFlow – Live Website](https://vero1410.github.io/InternFlow/)**
 
 The project is deployed using **GitHub Pages** and is accessible directly through your browser.
-
-## 👩‍💻 Developed By
-
-**Veronika S.**
-
-B.Tech — Computer Science and Engineering
-
-GitHub: [@Vero1410](https://github.com/Vero1410)
 
 ## 📌 Project Information
 
