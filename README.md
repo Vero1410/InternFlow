@@ -143,6 +143,14 @@ Through this internship project, I gained practical experience in:
 - User authentication and personalized features.
 - Internship application tracking.
 
+  ## 🌐 Live Demo
+
+Explore the deployed version of **InternFlow**:
+
+🔗 **[Visit InternFlow – Live Website](https://vero1410.github.io/InternFlow/)**
+
+The project is deployed using **GitHub Pages** and is accessible directly through your browser.
+
 ## 👩‍💻 Developed By
 
 **Veronika S.**
