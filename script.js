@@ -250,6 +250,7 @@
     domain: "all",
     savedOnly: false,
     savedIds: new Set(),
+    showAll: false,
     status: "loading",
     activeId: null,
     modalTrigger: null,
@@ -299,6 +300,8 @@
     els.activeFilters = document.getElementById("active-filters");
     els.resultCount = document.getElementById("result-count");
     els.board = document.getElementById("board");
+    els.boardToggleWrap = document.querySelector(".board-toggle-wrap");
+    els.boardToggle = document.getElementById("board-toggle");
     els.opportunities = document.getElementById("opportunities");
     els.detailsModal = document.getElementById("details-modal");
     els.detailsBackdrop = document.getElementById("details-backdrop");
@@ -364,6 +367,11 @@
       state.savedOnly = true;
       updateSavedView();
       renderBoard();
+    });
+
+    els.boardToggle.addEventListener("click", function () {
+      state.showAll = !state.showAll;
+      renderBoard(state.showAll);
     });
 
     els.navToggle.addEventListener("click", toggleNav);
@@ -506,28 +514,34 @@
     });
   }
 
-  function renderBoard() {
+  function renderBoard(animateReveal) {
     if (state.status !== "ready") return;
     var results = getVisibleInternships();
+    var hasFilters = state.query.trim() !== "" || state.domain !== "all" || state.savedOnly;
+    var visibleResults = !hasFilters && !state.showAll ? results.slice(0, 6) : results;
     updateResultCount(results.length, state.internships.length);
     updateSavedView();
     renderActiveFilters();
     updateClearFiltersButton();
     updateHeroFeedback(results.length);
+    els.boardToggle.hidden = hasFilters || results.length <= 6;
+    els.boardToggleWrap.hidden = els.boardToggle.hidden;
+    els.boardToggle.textContent = state.showAll ? "Show Less" : "Show More";
+    els.boardToggle.setAttribute("aria-expanded", String(state.showAll));
     els.domainSelect.value = state.domain;
     els.searchField.classList.toggle("is-filtered", state.query.trim() !== "");
     els.domainField.classList.toggle("is-filtered", state.domain !== "all");
     if (results.length === 0) showEmptyState();
-    else renderInternshipCards(results);
+    else renderInternshipCards(visibleResults, animateReveal);
   }
 
-  function renderInternshipCards(list) {
+  function renderInternshipCards(list, animateReveal) {
     els.board.className = "card-grid";
     els.board.setAttribute("aria-busy", "false");
-    els.board.innerHTML = list.map(function (item) {
+    els.board.innerHTML = list.map(function (item, index) {
       var saved = state.savedIds.has(item.id);
       return (
-        '<article class="job-card' + (saved ? " is-saved" : "") + '" aria-labelledby="title-' + escapeHtml(item.id) + '">' +
+        '<article class="job-card' + (saved ? " is-saved" : "") + (animateReveal && index >= 6 ? " is-revealed" : "") + '" aria-labelledby="title-' + escapeHtml(item.id) + '">' +
           '<div class="job-card-top">' +
             '<span class="avatar" aria-hidden="true">' + escapeHtml(item.companyInitials) + "</span>" +
             '<div class="job-card-company">' +
@@ -562,6 +576,8 @@
     state.status = "loading";
     els.filterForm.hidden = true;
     els.activeFilters.hidden = true;
+    els.boardToggle.hidden = true;
+    els.boardToggleWrap.hidden = true;
     els.heroFeedback.textContent = "";
     els.board.className = "card-grid";
     els.board.setAttribute("aria-busy", "true");
@@ -583,6 +599,8 @@
   }
 
   function showEmptyState() {
+    els.boardToggle.hidden = true;
+    els.boardToggleWrap.hidden = true;
     els.board.className = "state-wrap";
     els.board.setAttribute("aria-busy", "false");
     els.board.innerHTML =
@@ -601,6 +619,8 @@
   function showErrorState() {
     els.filterForm.hidden = true;
     els.activeFilters.hidden = true;
+    els.boardToggle.hidden = true;
+    els.boardToggleWrap.hidden = true;
     els.activeFilters.innerHTML = "";
     els.heroFeedback.textContent = "";
     els.board.className = "state-wrap";
@@ -696,6 +716,7 @@
   function clearAllFilters() {
     state.domain = "all";
     state.savedOnly = false;
+    state.showAll = false;
     els.domainSelect.value = "all";
     setQuery("", "clear");
     if (state.status === "ready" && els.listingSearch.value === "") {
