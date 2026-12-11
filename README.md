@@ -68,6 +68,7 @@ flowchart TD
 ### 4. About Page
 
 ![About Page](assets/screenshots/about.png)
+![Footer](assets/screenshots/footer.png)
 
 ## 📁 Project Structure
 
