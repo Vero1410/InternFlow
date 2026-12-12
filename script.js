@@ -21,7 +21,19 @@
     activeId: null,
     modalTrigger: null,
     signInTrigger: null,
-    demoSignedIn: false
+    authUser: null,
+    authMode: "login",
+    authBusy: false,
+    pendingApplicationId: null,
+    applyingInternshipId: null,
+    applicationTrigger: null,
+    applicationBusy: false,
+    dashboardApplications: [],
+    admin: {
+      users: { page: 1, totalPages: 0, search: "", role: "all" },
+      internships: { page: 1, totalPages: 0, search: "", status: "all" },
+      applications: { page: 1, totalPages: 0, search: "", status: "all", internship_id: "" }
+    }
   };
 
   var loadToken = 0;
@@ -38,6 +50,7 @@
     syncLayout();
     bindEvents();
     loadInternshipData();
+    loadAuthState();
     updateCurrentNav();
   }
 
@@ -73,6 +86,36 @@
     els.boardToggleWrap = document.querySelector(".board-toggle-wrap");
     els.boardToggle = document.getElementById("board-toggle");
     els.opportunities = document.getElementById("opportunities");
+    els.applicationDashboardNav = document.getElementById("application-dashboard-nav");
+    els.applicationDashboardLink = document.getElementById("application-dashboard-link");
+    els.applicationDashboard = document.getElementById("application-dashboard");
+    els.applicationDashboardTitle = document.getElementById("application-dashboard-title");
+    els.applicationDashboardDescription = document.getElementById("application-dashboard-description");
+    els.applicationDashboardStatus = document.getElementById("application-dashboard-status");
+    els.applicationList = document.getElementById("application-list");
+    els.adminDashboardNav = document.getElementById("admin-dashboard-nav");
+    els.adminDashboard = document.getElementById("admin-dashboard");
+    els.adminOverviewStatus = document.getElementById("admin-overview-status");
+    els.adminStatistics = document.getElementById("admin-statistics");
+    els.adminStatusStatistics = document.getElementById("admin-status-statistics");
+    els.adminActivityStatus = document.getElementById("admin-activity-status");
+    els.adminActivityList = document.getElementById("admin-activity-list");
+    els.adminUsersForm = document.getElementById("admin-users-filter");
+    els.adminUserSearch = document.getElementById("admin-user-search");
+    els.adminUserRole = document.getElementById("admin-user-role");
+    els.adminUsersStatus = document.getElementById("admin-users-status");
+    els.adminUsersList = document.getElementById("admin-users-list");
+    els.adminInternshipsForm = document.getElementById("admin-internships-filter");
+    els.adminInternshipSearch = document.getElementById("admin-internship-search");
+    els.adminInternshipStatusFilter = document.getElementById("admin-internship-status-filter");
+    els.adminInternshipsStatus = document.getElementById("admin-internships-status");
+    els.adminInternshipsList = document.getElementById("admin-internships-list");
+    els.adminApplicationsForm = document.getElementById("admin-applications-filter");
+    els.adminApplicationSearch = document.getElementById("admin-application-search");
+    els.adminApplicationStatusFilter = document.getElementById("admin-application-status-filter");
+    els.adminApplicationInternshipFilter = document.getElementById("admin-application-internship-filter");
+    els.adminApplicationsStatus = document.getElementById("admin-applications-status");
+    els.adminApplicationsList = document.getElementById("admin-applications-list");
     els.detailsModal = document.getElementById("details-modal");
     els.detailsBackdrop = document.getElementById("details-backdrop");
     els.detailsDialog = document.getElementById("details-dialog");
@@ -92,6 +135,18 @@
     els.detailSave = document.getElementById("detail-save");
     els.applyBtn = document.getElementById("apply-btn");
     els.applyNote = document.getElementById("apply-note");
+    els.applicationModal = document.getElementById("application-modal");
+    els.applicationBackdrop = document.getElementById("application-backdrop");
+    els.applicationDialog = document.getElementById("application-dialog");
+    els.applicationForm = document.getElementById("application-form");
+    els.applicationInternshipName = document.getElementById("application-internship-name");
+    els.applicationFields = document.getElementById("application-fields");
+    els.applicationCoverLetter = document.getElementById("application-cover-letter");
+    els.applicationResumeUrl = document.getElementById("application-resume-url");
+    els.applicationError = document.getElementById("application-error");
+    els.applicationSuccess = document.getElementById("application-success");
+    els.applicationSubmit = document.getElementById("application-submit");
+    els.applicationCancel = document.getElementById("application-cancel");
     els.signInModal = document.getElementById("signin-modal");
     els.signInBackdrop = document.getElementById("signin-backdrop");
     els.signInDialog = document.getElementById("signin-dialog");
@@ -99,7 +154,14 @@
     els.signInForm = document.getElementById("signin-form");
     els.signInEmail = document.getElementById("signin-email");
     els.signInPassword = document.getElementById("signin-password");
-    els.signInSuccess = document.getElementById("signin-success");
+    els.signInRoleField = document.getElementById("signin-role-field");
+    els.signInRole = document.getElementById("signin-role");
+    els.signInConfirmField = document.getElementById("signin-confirm-field");
+    els.signInConfirmPassword = document.getElementById("signin-confirm-password");
+    els.signInError = document.getElementById("signin-error");
+    els.signInTitle = document.getElementById("signin-title");
+    els.signInSubmit = document.getElementById("signin-submit");
+    els.authModeButtons = document.querySelectorAll("[data-auth-mode]");
     els.toast = document.getElementById("toast");
   }
 
@@ -181,7 +243,45 @@
       if (event.target === els.signInBackdrop) closeSignIn();
     });
 
+    els.applicationModal.addEventListener("click", function (event) {
+      if (event.target === els.applicationBackdrop) closeApplicationForm();
+    });
+
     els.signInForm.addEventListener("submit", submitSignIn);
+    els.applicationForm.addEventListener("submit", submitApplication);
+    els.applicationList.addEventListener("submit", function (event) {
+      var form = event.target.closest(".application-status-form");
+      if (!form) return;
+      event.preventDefault();
+      updateApplicationStatus(form);
+    });
+    els.adminUsersForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      state.admin.users.search = els.adminUserSearch.value.trim();
+      state.admin.users.role = els.adminUserRole.value;
+      state.admin.users.page = 1;
+      loadAdminUsers();
+    });
+    els.adminInternshipsForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      state.admin.internships.search = els.adminInternshipSearch.value.trim();
+      state.admin.internships.status = els.adminInternshipStatusFilter.value;
+      state.admin.internships.page = 1;
+      loadAdminInternships();
+    });
+    els.adminApplicationsForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      state.admin.applications.search = els.adminApplicationSearch.value.trim();
+      state.admin.applications.status = els.adminApplicationStatusFilter.value;
+      state.admin.applications.internship_id = els.adminApplicationInternshipFilter.value.trim();
+      state.admin.applications.page = 1;
+      loadAdminApplications();
+    });
+    Array.prototype.forEach.call(els.authModeButtons, function (button) {
+      button.addEventListener("click", function () {
+        setAuthMode(button.dataset.authMode);
+      });
+    });
 
     window.addEventListener("scroll", function () {
       if (navSpyFrame) return;
@@ -696,47 +796,738 @@
     if (!els.detailsModal.hidden) closeModal();
     closeNav(false);
     state.signInTrigger = trigger || document.activeElement;
+    setAuthMode("login");
+    clearAuthError();
     els.signInModal.hidden = false;
     document.body.classList.add("scroll-lock");
-    if (state.demoSignedIn) {
-      els.signInSuccess.hidden = false;
-      els.signInClose.focus();
-    } else {
-      els.signInSuccess.hidden = true;
-      els.signInEmail.focus();
-    }
+    els.signInEmail.focus();
   }
 
   function closeSignIn() {
     if (els.signInModal.hidden) return;
     els.signInModal.hidden = true;
     releaseScrollLock();
+    state.pendingApplicationId = null;
     var trigger = state.signInTrigger;
     state.signInTrigger = null;
     restoreFocus(trigger);
   }
 
-  function submitSignIn(event) {
+  function openApplicationForm(internshipId, trigger) {
+    var item = state.internships.find(function (entry) { return entry.id === internshipId; });
+    if (!item || !state.authUser || state.authUser.role !== "student") return;
+    state.applyingInternshipId = item.id;
+    state.applicationTrigger = trigger || document.activeElement;
+    els.applicationForm.reset();
+    els.applicationInternshipName.textContent = item.title + " at " + item.company;
+    els.applicationFields.hidden = false;
+    els.applicationError.hidden = true;
+    els.applicationError.textContent = "";
+    els.applicationSuccess.hidden = true;
+    els.applicationSuccess.textContent = "";
+    els.applicationSubmit.hidden = false;
+    els.applicationSubmit.disabled = false;
+    els.applicationSubmit.textContent = "Submit application";
+    els.applicationCancel.textContent = "Cancel";
+    els.applicationModal.hidden = false;
+    document.body.classList.add("scroll-lock");
+    els.applicationCoverLetter.focus();
+  }
+
+  function closeApplicationForm() {
+    if (els.applicationModal.hidden) return;
+    els.applicationModal.hidden = true;
+    state.applyingInternshipId = null;
+    state.applicationBusy = false;
+    releaseScrollLock();
+    var trigger = state.applicationTrigger;
+    state.applicationTrigger = null;
+    restoreFocus(trigger);
+  }
+
+  function setAuthMode(mode) {
+    state.authMode = mode === "register" ? "register" : "login";
+    var registering = state.authMode === "register";
+    els.signInTitle.textContent = registering ? "Create your account" : "Sign in";
+    els.signInSubmit.textContent = registering ? "Create account" : "Sign in";
+    els.signInPassword.autocomplete = registering ? "new-password" : "current-password";
+    els.signInPassword.setAttribute("aria-label", registering ? "Create password" : "Password");
+    els.signInRoleField.hidden = !registering;
+    els.signInRole.required = registering;
+    els.signInConfirmField.hidden = !registering;
+    els.signInConfirmPassword.required = registering;
+    Array.prototype.forEach.call(els.authModeButtons, function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.authMode === state.authMode));
+    });
+    clearAuthError();
+  }
+
+  function clearAuthError() {
+    els.signInError.hidden = true;
+    els.signInError.textContent = "";
+  }
+
+  function setAuthBusy(busy) {
+    state.authBusy = busy;
+    els.signInSubmit.disabled = busy;
+    els.signInSubmit.textContent = busy
+      ? "Please wait..."
+      : state.authMode === "register" ? "Create account" : "Sign in";
+  }
+
+  function setAuthError(error) {
+    var message = error && error.message ? error.message : "The account request could not be completed.";
+    if (error && Array.isArray(error.errors) && error.errors.length > 0) {
+      message += ": " + error.errors[0].message;
+    }
+    els.signInError.textContent = message;
+    els.signInError.hidden = false;
+  }
+
+  async function submitSignIn(event) {
     event.preventDefault();
+    if (state.authBusy) return;
     if (!els.signInForm.checkValidity()) {
       els.signInForm.reportValidity();
       return;
     }
-    els.signInPassword.value = "";
-    els.signInEmail.value = "";
-    state.demoSignedIn = true;
-    els.signInSuccess.hidden = false;
-    els.signInBtn.textContent = "Signed in";
-    showToast("Signed in for this demo. No account was created.");
-    els.signInClose.focus();
+
+    if (state.authMode === "register" &&
+        els.signInPassword.value !== els.signInConfirmPassword.value) {
+      els.signInConfirmPassword.setCustomValidity("Passwords do not match.");
+      els.signInConfirmPassword.reportValidity();
+      els.signInConfirmPassword.setCustomValidity("");
+      return;
+    }
+
+    clearAuthError();
+    setAuthBusy(true);
+    try {
+      var result = state.authMode === "register"
+        ? await window.InternFlowApi.register(
+          els.signInRole.value,
+          els.signInEmail.value.trim(),
+          els.signInPassword.value
+        )
+        : await window.InternFlowApi.login(
+          els.signInEmail.value.trim(),
+          els.signInPassword.value
+        );
+      var pendingApplicationId = state.pendingApplicationId;
+      state.pendingApplicationId = null;
+      state.authUser = result.user;
+      renderAuthState();
+      els.signInForm.reset();
+      closeSignIn();
+      showToast(state.authMode === "register" ? "Your account has been created." : "You are signed in.");
+      if (pendingApplicationId) {
+        if (state.authUser.role === "student") {
+          openApplicationForm(pendingApplicationId, els.applyBtn);
+        } else {
+          showToast("Only student accounts can submit applications.");
+        }
+      }
+    } catch (error) {
+      setAuthError(error);
+    } finally {
+      setAuthBusy(false);
+    }
+  }
+
+  async function loadAuthState() {
+    try {
+      var result = await window.InternFlowApi.getCurrentUser();
+      state.authUser = result.user;
+      renderAuthState();
+    } catch (error) {
+      if (error.status !== 401) {
+        showToast("Could not check your sign-in status. Please try again.");
+      }
+    }
+  }
+
+  function renderAuthState() {
+    if (state.authUser) {
+      els.signInBtn.textContent = "Sign Out";
+      els.signInBtn.dataset.action = "logout";
+      els.signInBtn.setAttribute("aria-label", "Sign out " + state.authUser.email);
+      els.signInBtn.title = "Signed in as " + state.authUser.email + " (" + state.authUser.role + ")";
+      var canViewApplications = ["student", "recruiter", "admin"].includes(state.authUser.role);
+      var isAdmin = state.authUser.role === "admin";
+      var showApplicationDashboard = canViewApplications && !isAdmin;
+      els.applicationDashboardNav.hidden = !showApplicationDashboard;
+      els.applicationDashboard.hidden = !showApplicationDashboard;
+      els.adminDashboardNav.hidden = !isAdmin;
+      els.adminDashboard.hidden = !isAdmin;
+      if (showApplicationDashboard) {
+        var studentView = state.authUser.role === "student";
+        els.applicationDashboardLink.textContent = studentView ? "My Applications" : "Applicants";
+        els.applicationDashboardTitle.textContent = studentView ? "My Applications" : "Applicant management";
+        els.applicationDashboardDescription.textContent = studentView
+          ? "Track your submitted applications and their status."
+          : "Review applications for internships owned by your account.";
+        loadApplications();
+      }
+      if (isAdmin) loadAdminDashboard();
+    } else {
+      els.signInBtn.textContent = "Sign In";
+      els.signInBtn.dataset.action = "open-signin";
+      els.signInBtn.setAttribute("aria-label", "Sign in");
+      els.signInBtn.removeAttribute("title");
+      els.applicationDashboardNav.hidden = true;
+      els.applicationDashboard.hidden = true;
+      els.adminDashboardNav.hidden = true;
+      els.adminDashboard.hidden = true;
+      els.applicationList.replaceChildren();
+      els.applicationDashboardStatus.textContent = "";
+      els.adminStatistics.replaceChildren();
+      els.adminStatusStatistics.replaceChildren();
+      els.adminActivityList.replaceChildren();
+      els.adminUsersList.replaceChildren();
+      els.adminInternshipsList.replaceChildren();
+      els.adminApplicationsList.replaceChildren();
+    }
+  }
+
+  async function loadApplications() {
+    if (!state.authUser) return;
+    els.applicationList.setAttribute("aria-busy", "true");
+    els.applicationDashboardStatus.textContent = "Loading applications.";
+    try {
+      var result = state.authUser.role === "student"
+        ? await window.InternFlowApi.getMyApplications()
+        : await window.InternFlowApi.getRecruiterApplications();
+      state.dashboardApplications = result.applications;
+      renderApplications();
+    } catch (error) {
+      state.dashboardApplications = [];
+      els.applicationList.replaceChildren();
+      els.applicationDashboardStatus.textContent =
+        (error.message || "Applications could not be loaded.") + " Use Refresh to try again.";
+    } finally {
+      els.applicationList.setAttribute("aria-busy", "false");
+    }
+  }
+
+  function renderApplications() {
+    var records = state.dashboardApplications;
+    var isStudent = state.authUser && state.authUser.role === "student";
+    els.applicationList.replaceChildren();
+    if (records.length === 0) {
+      els.applicationDashboardStatus.textContent = isStudent
+        ? "You have not submitted any applications yet."
+        : "There are no applications for your internships yet.";
+      return;
+    }
+    els.applicationDashboardStatus.textContent = isStudent
+      ? records.length + (records.length === 1 ? " application submitted." : " applications submitted.")
+      : records.length + (records.length === 1 ? " applicant." : " applicants.");
+    records.forEach(function (application) {
+      els.applicationList.appendChild(isStudent
+        ? createStudentApplicationCard(application)
+        : createRecruiterApplicationCard(application));
+    });
+  }
+
+  function isAdminSession() {
+    return state.authUser && state.authUser.role === "admin";
+  }
+
+  function loadAdminDashboard() {
+    if (!isAdminSession()) return;
+    loadAdminOverview();
+    loadAdminUsers();
+    loadAdminInternships();
+    loadAdminApplications();
+  }
+
+  async function loadAdminOverview() {
+    if (!isAdminSession()) return;
+    els.adminStatistics.setAttribute("aria-busy", "true");
+    els.adminOverviewStatus.textContent = "Loading platform statistics.";
+    els.adminActivityStatus.textContent = "Loading recent activity.";
+    document.querySelector('[data-action="retry-admin-overview"]').hidden = true;
+    try {
+      var result = await window.InternFlowApi.getAdminDashboard();
+      renderAdminOverview(result);
+      els.adminOverviewStatus.textContent = "";
+    } catch (error) {
+      els.adminStatistics.replaceChildren();
+      els.adminStatusStatistics.replaceChildren();
+      els.adminActivityList.replaceChildren();
+      els.adminOverviewStatus.textContent =
+        (error.message || "Platform statistics could not be loaded.") + " Retry to try again.";
+      els.adminActivityStatus.textContent = "";
+      document.querySelector('[data-action="retry-admin-overview"]').hidden = false;
+    } finally {
+      els.adminStatistics.setAttribute("aria-busy", "false");
+    }
+  }
+
+  function renderAdminOverview(data) {
+    var statistics = data.statistics;
+    var overviewItems = [
+      ["Students", statistics.total_students],
+      ["Recruiters", statistics.total_recruiters],
+      ["Internships", statistics.total_internships],
+      ["Applications", statistics.total_applications],
+      ["Pending applications", statistics.pending_applications]
+    ];
+    els.adminStatistics.replaceChildren();
+    overviewItems.forEach(function (item) {
+      var card = document.createElement("article");
+      card.className = "admin-stat-card";
+      var label = document.createElement("p");
+      label.textContent = item[0];
+      var value = document.createElement("strong");
+      value.textContent = String(item[1]);
+      card.append(label, value);
+      els.adminStatistics.appendChild(card);
+    });
+
+    var statusNames = [
+      ["submitted", "Pending"],
+      ["shortlisted", "Shortlisted"],
+      ["accepted", "Accepted"],
+      ["rejected", "Rejected"]
+    ];
+    els.adminStatusStatistics.replaceChildren();
+    statusNames.forEach(function (entry) {
+      var row = document.createElement("div");
+      row.className = "admin-status-stat";
+      var label = document.createElement("span");
+      label.textContent = entry[1];
+      var value = document.createElement("strong");
+      value.textContent = String(statistics.applications_by_status[entry[0]]);
+      row.append(label, value);
+      els.adminStatusStatistics.appendChild(row);
+    });
+
+    els.adminActivityList.replaceChildren();
+    if (data.recent_activity.length === 0) {
+      els.adminActivityStatus.textContent = "No recent activity is available yet.";
+      return;
+    }
+    els.adminActivityStatus.textContent = "";
+    data.recent_activity.forEach(function (activity) {
+      var item = document.createElement("li");
+      var summary = document.createElement("p");
+      summary.textContent = activity.summary;
+      var details = document.createElement("span");
+      details.textContent = activity.activity_type + " · " + formatAdminDate(activity.occurred_at);
+      item.append(summary, details);
+      els.adminActivityList.appendChild(item);
+    });
+  }
+
+  async function loadAdminUsers() {
+    if (!isAdminSession()) return;
+    var filters = state.admin.users;
+    setAdminListLoading("users", "Loading users.");
+    try {
+      var result = await window.InternFlowApi.getAdminUsers({
+        page: filters.page,
+        limit: 10,
+        search: filters.search,
+        role: filters.role
+      });
+      renderAdminUsers(result.users, result.pagination);
+    } catch (error) {
+      setAdminListError("users", error);
+    }
+  }
+
+  async function loadAdminInternships() {
+    if (!isAdminSession()) return;
+    var filters = state.admin.internships;
+    setAdminListLoading("internships", "Loading internship listings.");
+    try {
+      var result = await window.InternFlowApi.getAdminInternships({
+        page: filters.page,
+        limit: 10,
+        search: filters.search,
+        status: filters.status
+      });
+      renderAdminInternships(result.internships, result.pagination);
+    } catch (error) {
+      setAdminListError("internships", error);
+    }
+  }
+
+  async function loadAdminApplications() {
+    if (!isAdminSession()) return;
+    var filters = state.admin.applications;
+    setAdminListLoading("applications", "Loading applications.");
+    try {
+      var result = await window.InternFlowApi.getAdminApplications({
+        page: filters.page,
+        limit: 10,
+        search: filters.search,
+        status: filters.status,
+        internship_id: filters.internship_id
+      });
+      renderAdminApplications(result.applications, result.pagination);
+    } catch (error) {
+      setAdminListError("applications", error);
+    }
+  }
+
+  function getAdminListElements(name) {
+    return {
+      list: els["admin" + capitalize(name) + "List"],
+      status: els["admin" + capitalize(name) + "Status"],
+      retry: document.querySelector('[data-action="retry-admin-' + name + '"]'),
+      pageInfo: document.getElementById("admin-" + name + "-page-info"),
+      previous: document.querySelector('[data-action="admin-' + name + '-previous"]'),
+      next: document.querySelector('[data-action="admin-' + name + '-next"]')
+    };
+  }
+
+  function capitalize(value) {
+    return value.charAt(0).toUpperCase() + value.slice(1);
+  }
+
+  function setAdminListLoading(name, message) {
+    var elements = getAdminListElements(name);
+    elements.list.setAttribute("aria-busy", "true");
+    elements.list.replaceChildren();
+    elements.status.textContent = message;
+    elements.retry.hidden = true;
+  }
+
+  function setAdminListError(name, error) {
+    var elements = getAdminListElements(name);
+    elements.list.setAttribute("aria-busy", "false");
+    elements.list.replaceChildren();
+    elements.status.textContent = (error.message || "Records could not be loaded.") + " Use Retry to try again.";
+    elements.retry.hidden = false;
+  }
+
+  function renderAdminList(name, records, pagination, renderRecord, emptyMessage, noun) {
+    var elements = getAdminListElements(name);
+    var pageState = state.admin[name];
+    elements.list.setAttribute("aria-busy", "false");
+    elements.list.replaceChildren();
+    elements.retry.hidden = true;
+    pageState.totalPages = pagination.total_pages;
+    if (records.length === 0) {
+      elements.status.textContent = emptyMessage;
+    } else {
+      elements.status.textContent = pagination.total_records + " " + noun + " found.";
+      records.forEach(function (record) {
+        elements.list.appendChild(renderRecord(record));
+      });
+    }
+    var visibleTotalPages = Math.max(1, pagination.total_pages);
+    elements.pageInfo.textContent = "Page " + pageState.page + " of " + visibleTotalPages;
+    elements.previous.disabled = pageState.page <= 1;
+    elements.next.disabled = pageState.page >= pagination.total_pages;
+  }
+
+  function renderAdminUsers(records, pagination) {
+    renderAdminList("users", records, pagination, function (user) {
+      var card = createAdminRecordCard(user.email, user.is_active ? "Active" : "Inactive", user.is_active);
+      appendAdminRecordText(card, "Role: " + user.role);
+      appendAdminRecordText(card, "Registered " + formatAdminDate(user.created_at));
+      appendAdminToggle(card, "admin-user-status", user.id, user.is_active, user.email);
+      return card;
+    }, "No student or recruiter accounts match these filters.", "accounts");
+  }
+
+  function renderAdminInternships(records, pagination) {
+    renderAdminList("internships", records, pagination, function (internship) {
+      var card = createAdminRecordCard(
+        internship.title + " · " + internship.company,
+        internship.is_active ? "Active" : "Inactive",
+        internship.is_active
+      );
+      appendAdminRecordText(card, "Recruiter: " + (internship.recruiter_email || "Unassigned"));
+      appendAdminRecordText(card, internship.location + " · " + internship.mode + " · " + internship.category);
+      appendAdminRecordText(card, "Posted " + formatAdminDate(internship.created_at));
+      appendAdminToggle(card, "admin-internship-status", internship.id, internship.is_active, internship.title);
+      return card;
+    }, "No internships match these filters.", "internships");
+  }
+
+  function renderAdminApplications(records, pagination) {
+    renderAdminList("applications", records, pagination, function (application) {
+      var card = createAdminRecordCard(
+        application.internship_title + " · " + application.internship_company,
+        application.status,
+        application.status === "submitted"
+      );
+      appendAdminRecordText(card, "Student: " + application.student_email);
+      appendAdminRecordText(card, "Recruiter: " + (application.recruiter_email || "Unassigned"));
+      appendAdminRecordText(card, "Application #" + application.id + " · Received " + formatAdminDate(application.created_at));
+      return card;
+    }, "No applications match these filters.", "applications");
+  }
+
+  function createAdminRecordCard(title, status, active) {
+    var card = document.createElement("article");
+    card.className = "admin-record-card";
+    var header = document.createElement("div");
+    header.className = "admin-record-header";
+    var heading = document.createElement("h4");
+    heading.textContent = title;
+    var badge = document.createElement("span");
+    badge.className = "admin-state-pill";
+    badge.dataset.active = String(Boolean(active));
+    badge.textContent = status;
+    header.append(heading, badge);
+    card.appendChild(header);
+    return card;
+  }
+
+  function appendAdminRecordText(card, text) {
+    var paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    card.appendChild(paragraph);
+  }
+
+  function appendAdminToggle(card, action, id, isActive, label) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn-ghost admin-record-action";
+    button.dataset.action = action;
+    button.dataset.id = String(id);
+    button.dataset.nextActive = String(!isActive);
+    button.textContent = isActive ? "Deactivate" : "Activate";
+    button.setAttribute("aria-label", button.textContent + " " + label);
+    card.appendChild(button);
+  }
+
+  async function updateAdminStatus(button) {
+    if (!isAdminSession() || button.disabled) return;
+    var isActive = button.dataset.nextActive === "true";
+    button.disabled = true;
+    try {
+      if (button.dataset.action === "admin-user-status") {
+        await window.InternFlowApi.updateAdminUserStatus(button.dataset.id, isActive);
+        showToast("User status updated.");
+        await loadAdminUsers();
+      } else {
+        await window.InternFlowApi.updateAdminInternshipStatus(button.dataset.id, isActive);
+        showToast("Internship status updated.");
+        await Promise.all([loadAdminInternships(), loadAdminOverview()]);
+      }
+    } catch (error) {
+      button.disabled = false;
+      showToast(error.message || "The status could not be updated.");
+    }
+  }
+
+  function changeAdminPage(name, direction) {
+    if (!isAdminSession()) return;
+    var pageState = state.admin[name];
+    var nextPage = pageState.page + direction;
+    if (nextPage < 1 || nextPage > pageState.totalPages) return;
+    pageState.page = nextPage;
+    if (name === "users") loadAdminUsers();
+    else if (name === "internships") loadAdminInternships();
+    else loadAdminApplications();
+  }
+
+  function createApplicationCard(title, status) {
+    var card = document.createElement("article");
+    card.className = "application-card";
+    var header = document.createElement("div");
+    header.className = "application-card-header";
+    var heading = document.createElement("h3");
+    heading.textContent = title;
+    var badge = document.createElement("span");
+    badge.className = "application-status-pill";
+    badge.dataset.status = status;
+    badge.textContent = status;
+    header.append(heading, badge);
+    card.appendChild(header);
+    return card;
+  }
+
+  function appendApplicationText(card, text, className) {
+    var paragraph = document.createElement("p");
+    if (className) paragraph.className = className;
+    paragraph.textContent = text;
+    card.appendChild(paragraph);
+    return paragraph;
+  }
+
+  function appendResumeLink(card, url) {
+    var link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "View resume (opens in a new tab)";
+    card.appendChild(link);
+  }
+
+  function formatApplicationDate(value) {
+    var date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "Date unavailable";
+    return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(date);
+  }
+
+  function createStudentApplicationCard(application) {
+    var card = createApplicationCard(
+      application.internship_title + " at " + application.internship_company,
+      application.status
+    );
+    appendApplicationText(card, "Applied " + formatApplicationDate(application.created_at));
+    appendApplicationText(card, application.internship_location + " · " + application.internship_mode);
+    appendApplicationText(card, application.cover_letter, "application-cover-letter");
+    appendResumeLink(card, application.resume_url);
+    return card;
+  }
+
+  function createRecruiterApplicationCard(application) {
+    var card = createApplicationCard(
+      application.internship_title + " at " + application.internship_company,
+      application.status
+    );
+    appendApplicationText(card, "Applicant: " + application.applicant_email);
+    appendApplicationText(card, "Received " + formatApplicationDate(application.created_at));
+    appendApplicationText(card, application.cover_letter, "application-cover-letter");
+    appendResumeLink(card, application.resume_url);
+
+    var form = document.createElement("form");
+    form.className = "application-status-form";
+    form.dataset.applicationId = String(application.id);
+    var field = document.createElement("div");
+    field.className = "field";
+    var selectId = "application-status-" + application.id;
+    var label = document.createElement("label");
+    label.htmlFor = selectId;
+    label.textContent = "Update status";
+    var select = document.createElement("select");
+    select.id = selectId;
+    select.required = true;
+    select.setAttribute("aria-label", "New status for " + application.applicant_email);
+    var prompt = document.createElement("option");
+    prompt.value = "";
+    prompt.textContent = "Choose a status";
+    prompt.selected = true;
+    select.appendChild(prompt);
+    ["shortlisted", "accepted", "rejected"].forEach(function (status) {
+      var option = document.createElement("option");
+      option.value = status;
+      option.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+      select.appendChild(option);
+    });
+    field.append(label, select);
+    var button = document.createElement("button");
+    button.type = "submit";
+    button.className = "btn btn-primary";
+    button.textContent = "Update";
+    var error = document.createElement("p");
+    error.className = "auth-message";
+    error.setAttribute("role", "alert");
+    error.hidden = true;
+    form.append(field, button, error);
+    card.appendChild(form);
+    return card;
+  }
+
+  async function updateApplicationStatus(form) {
+    var select = form.querySelector("select");
+    var button = form.querySelector('button[type="submit"]');
+    var errorMessage = form.querySelector('[role="alert"]');
+    if (!select.value || button.disabled) {
+      if (!select.value) select.reportValidity();
+      return;
+    }
+    button.disabled = true;
+    errorMessage.hidden = true;
+    try {
+      await window.InternFlowApi.updateApplicationStatus(form.dataset.applicationId, select.value);
+      showToast("Application status updated.");
+      await loadApplications();
+    } catch (error) {
+      errorMessage.textContent = error.message || "Status could not be updated.";
+      errorMessage.hidden = false;
+      button.disabled = false;
+    }
+  }
+
+  async function signOut() {
+    try {
+      await window.InternFlowApi.logout();
+      state.authUser = null;
+      renderAuthState();
+      showToast("You are signed out.");
+    } catch (error) {
+      showToast(error.message || "Could not sign out. Please try again.");
+    }
   }
 
   function applyToInternship() {
     var item = state.internships.find(function (entry) { return entry.id === state.activeId; });
     if (!item) return;
-    els.applyNote.hidden = false;
-    els.applyNote.textContent = "Demo complete. No application was sent for " + item.title + " at " + item.company + ".";
-    showToast("Demo only. No application was sent.");
+    if (!state.authUser) {
+      state.pendingApplicationId = item.id;
+      showToast("Sign in with a student account to apply.");
+      openSignIn(els.applyBtn);
+      return;
+    }
+    if (state.authUser.role !== "student") {
+      showToast("Only student accounts can submit applications.");
+      return;
+    }
+    openApplicationForm(item.id, els.applyBtn);
+  }
+
+  function setApplicationError(error) {
+    var message = error && error.message ? error.message : "The application could not be submitted.";
+    if (error && Array.isArray(error.errors) && error.errors.length > 0) {
+      message += ": " + error.errors[0].message;
+    }
+    els.applicationError.textContent = message;
+    els.applicationError.hidden = false;
+  }
+
+  async function submitApplication(event) {
+    event.preventDefault();
+    if (state.applicationBusy) return;
+    if (!els.applicationForm.checkValidity()) {
+      els.applicationForm.reportValidity();
+      return;
+    }
+
+    try {
+      if (new URL(els.applicationResumeUrl.value).protocol !== "https:") {
+        throw new Error("Resume URL must use HTTPS.");
+      }
+    } catch (error) {
+      setApplicationError(error);
+      return;
+    }
+
+    state.applicationBusy = true;
+    els.applicationError.hidden = true;
+    els.applicationSubmit.disabled = true;
+    els.applicationSubmit.textContent = "Submitting...";
+    try {
+      await window.InternFlowApi.createApplication(
+        state.applyingInternshipId,
+        els.applicationCoverLetter.value,
+        els.applicationResumeUrl.value.trim()
+      );
+      var item = state.internships.find(function (entry) { return entry.id === state.applyingInternshipId; });
+      els.applicationFields.hidden = true;
+      els.applicationSubmit.hidden = true;
+      els.applicationCancel.textContent = "Done";
+      els.applicationSuccess.textContent = "Your application for " +
+        (item ? item.title + " at " + item.company : "this internship") + " was submitted.";
+      els.applicationSuccess.hidden = false;
+      els.applicationSuccess.focus();
+      showToast("Application submitted.");
+      await loadApplications();
+    } catch (error) {
+      setApplicationError(error);
+      els.applicationSubmit.disabled = false;
+      els.applicationSubmit.textContent = "Submit application";
+    } finally {
+      state.applicationBusy = false;
+    }
   }
 
   function saveBookmark(id) {
@@ -875,8 +1666,44 @@
       closeModal();
       return;
     }
+    if (action === "close-application") {
+      closeApplicationForm();
+      return;
+    }
+    if (action === "refresh-applications") {
+      loadApplications();
+      return;
+    }
+    if (action === "refresh-admin-dashboard") {
+      loadAdminDashboard();
+      return;
+    }
+    if (action === "retry-admin-overview") {
+      loadAdminOverview();
+      return;
+    }
+    if (action.indexOf("retry-admin-") === 0) {
+      var retryList = action.slice("retry-admin-".length);
+      if (retryList === "users") loadAdminUsers();
+      else if (retryList === "internships") loadAdminInternships();
+      else if (retryList === "applications") loadAdminApplications();
+      return;
+    }
+    if (action === "admin-user-status" || action === "admin-internship-status") {
+      updateAdminStatus(actionEl);
+      return;
+    }
+    var pageAction = /^admin-(users|internships|applications)-(previous|next)$/.exec(action);
+    if (pageAction) {
+      changeAdminPage(pageAction[1], pageAction[2] === "next" ? 1 : -1);
+      return;
+    }
     if (action === "open-signin") {
       openSignIn(actionEl);
+      return;
+    }
+    if (action === "logout") {
+      signOut();
       return;
     }
     if (action === "close-signin") {
@@ -890,6 +1717,11 @@
 
   function handleKeydown(event) {
     if (event.key === "Escape") {
+      if (!els.applicationModal.hidden) {
+        event.preventDefault();
+        closeApplicationForm();
+        return;
+      }
       if (!els.detailsModal.hidden) {
         event.preventDefault();
         closeModal();
@@ -909,6 +1741,10 @@
 
     if (event.key !== "Tab") return;
 
+    if (!els.applicationModal.hidden) {
+      trapTab(event, els.applicationDialog);
+      return;
+    }
     if (!els.detailsModal.hidden) {
       trapTab(event, els.detailsDialog);
       return;
@@ -961,7 +1797,7 @@
   }
 
   function releaseScrollLock() {
-    if (els.detailsModal.hidden && els.signInModal.hidden) {
+    if (els.detailsModal.hidden && els.signInModal.hidden && els.applicationModal.hidden) {
       document.body.classList.remove("scroll-lock");
     }
   }
@@ -999,7 +1835,7 @@
     var current = null;
     links.forEach(function (link) {
       var section = document.querySelector(link.getAttribute("href"));
-      if (!section) return;
+      if (!section || section.hidden || (link.closest("li") && link.closest("li").hidden)) return;
       if (section.getBoundingClientRect().top <= 140) current = link;
     });
     links.forEach(function (link) {
@@ -1014,6 +1850,15 @@
       day: "numeric",
       month: "short",
       year: "numeric"
+    }).format(date);
+  }
+
+  function formatAdminDate(value) {
+    var date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "date unavailable";
+    return new Intl.DateTimeFormat("en", {
+      dateStyle: "medium",
+      timeStyle: "short"
     }).format(date);
   }
 

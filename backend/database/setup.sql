@@ -8,3 +8,6 @@ WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = :'DB_NAME') \gexec
 
 \connect :DB_NAME
 \ir schema.sql
+\ir migrations/001_create_users.sql
+\ir migrations/002_create_applications.sql
+\ir migrations/003_admin_management.sql

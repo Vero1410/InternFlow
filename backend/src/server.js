@@ -2,8 +2,11 @@ require("dotenv").config();
 
 const app = require("./app");
 const { pool } = require("./config/database");
+const { getJwtSecret, getCookieOptions } = require("./config/auth");
 
 const port = Number.parseInt(process.env.PORT || "3000", 10);
+getJwtSecret();
+getCookieOptions();
 const server = app.listen(port, () => {
   console.log(`InternFlow API listening on port ${port}`);
 });

@@ -10,12 +10,15 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed": "node scripts/seed.js",
-    "test:integration": "node --test test/integration/internships.integration.test.js"
+    "provision-admin": "node scripts/provision-admin.js",
+    "test:integration": "node --test"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.6.1",
     "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
     "pg": "^8.16.3",
     "zod": "^4.6.7"
   },

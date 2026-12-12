@@ -28,6 +28,8 @@
       <nav id="site-nav" aria-label="Primary">
         <ul class="nav-links">
           <li><a href="#opportunities" data-nav>Explore Internships</a></li>
+          <li id="application-dashboard-nav" hidden><a id="application-dashboard-link" href="#application-dashboard" data-nav>My Applications</a></li>
+          <li id="admin-dashboard-nav" hidden><a id="admin-dashboard-link" href="#admin-dashboard" data-nav>Admin Dashboard</a></li>
           <li><a href="#resources" data-nav>Career Resources</a></li>
           <li><a href="#about" data-nav>About</a></li>
         </ul>
@@ -255,6 +257,139 @@
         <div class="board-toggle-wrap" hidden>
           <button type="button" class="btn btn-ghost" id="board-toggle" aria-controls="board" aria-expanded="false" hidden>Show More</button>
         </div>
+      </div>
+    </section>
+
+    <section class="section page-section application-dashboard" id="application-dashboard" tabindex="-1" aria-labelledby="application-dashboard-title" hidden>
+      <div class="container">
+        <div class="application-dashboard-header">
+          <div>
+            <p class="eyebrow">Your account</p>
+            <h2 id="application-dashboard-title">My Applications</h2>
+            <p id="application-dashboard-description" class="section-sub">Track your submitted applications and their status.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" data-action="refresh-applications">Refresh</button>
+        </div>
+        <p id="application-dashboard-status" class="application-dashboard-status" role="status" aria-live="polite"></p>
+        <div id="application-list" class="application-list" aria-busy="false"></div>
+      </div>
+    </section>
+
+    <section class="section page-section admin-dashboard" id="admin-dashboard" tabindex="-1" aria-labelledby="admin-dashboard-title" hidden>
+      <div class="container">
+        <div class="application-dashboard-header">
+          <div>
+            <p class="eyebrow">Platform oversight</p>
+            <h2 id="admin-dashboard-title">Admin dashboard</h2>
+            <p class="section-sub">Monitor platform activity and manage accounts, listings, and applications.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" data-action="refresh-admin-dashboard">Refresh dashboard</button>
+        </div>
+
+        <section class="admin-panel" aria-labelledby="admin-overview-title">
+          <h3 id="admin-overview-title">Platform overview</h3>
+          <p id="admin-overview-status" class="admin-panel-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost admin-retry" data-action="retry-admin-overview" hidden>Retry overview</button>
+          <div id="admin-statistics" class="admin-stat-grid" aria-busy="false"></div>
+          <div class="admin-overview-columns">
+            <div>
+              <h4>Application statuses</h4>
+              <div id="admin-status-statistics" class="admin-status-grid"></div>
+            </div>
+            <div>
+              <h4>Recent platform activity</h4>
+              <p id="admin-activity-status" class="admin-panel-status" role="status" aria-live="polite"></p>
+              <ul id="admin-activity-list" class="admin-activity-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="admin-users-title">
+          <h3 id="admin-users-title">User management</h3>
+          <form id="admin-users-filter" class="admin-filter-form">
+            <div class="field">
+              <label for="admin-user-search">Search by email</label>
+              <input id="admin-user-search" name="search" type="search" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="admin-user-role">Account type</label>
+              <select id="admin-user-role" name="role">
+                <option value="all">Students and recruiters</option>
+                <option value="student">Students</option>
+                <option value="recruiter">Recruiters</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Search users</button>
+          </form>
+          <p id="admin-users-status" class="admin-panel-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost admin-retry" data-action="retry-admin-users" hidden>Retry users</button>
+          <div id="admin-users-list" class="admin-record-list" aria-busy="false"></div>
+          <div class="admin-pagination">
+            <button type="button" class="btn btn-ghost" data-action="admin-users-previous" disabled>Previous</button>
+            <span id="admin-users-page-info" aria-live="polite">Page 1</span>
+            <button type="button" class="btn btn-ghost" data-action="admin-users-next" disabled>Next</button>
+          </div>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="admin-internships-title">
+          <h3 id="admin-internships-title">Internship management</h3>
+          <form id="admin-internships-filter" class="admin-filter-form">
+            <div class="field">
+              <label for="admin-internship-search">Search listings</label>
+              <input id="admin-internship-search" name="search" type="search" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="admin-internship-status-filter">Listing status</label>
+              <select id="admin-internship-status-filter" name="status">
+                <option value="all">All listings</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Search listings</button>
+          </form>
+          <p id="admin-internships-status" class="admin-panel-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost admin-retry" data-action="retry-admin-internships" hidden>Retry listings</button>
+          <div id="admin-internships-list" class="admin-record-list" aria-busy="false"></div>
+          <div class="admin-pagination">
+            <button type="button" class="btn btn-ghost" data-action="admin-internships-previous" disabled>Previous</button>
+            <span id="admin-internships-page-info" aria-live="polite">Page 1</span>
+            <button type="button" class="btn btn-ghost" data-action="admin-internships-next" disabled>Next</button>
+          </div>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="admin-applications-title">
+          <h3 id="admin-applications-title">Application monitoring</h3>
+          <form id="admin-applications-filter" class="admin-filter-form">
+            <div class="field">
+              <label for="admin-application-search">Search records</label>
+              <input id="admin-application-search" name="search" type="search" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="admin-application-status-filter">Application status</label>
+              <select id="admin-application-status-filter" name="status">
+                <option value="all">All statuses</option>
+                <option value="submitted">Pending</option>
+                <option value="shortlisted">Shortlisted</option>
+                <option value="accepted">Accepted</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="admin-application-internship-filter">Internship ID (optional)</label>
+              <input id="admin-application-internship-filter" name="internship_id" type="text" inputmode="numeric" pattern="[1-9][0-9]*">
+            </div>
+            <button type="submit" class="btn btn-primary">Filter applications</button>
+          </form>
+          <p id="admin-applications-status" class="admin-panel-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost admin-retry" data-action="retry-admin-applications" hidden>Retry applications</button>
+          <div id="admin-applications-list" class="admin-record-list" aria-busy="false"></div>
+          <div class="admin-pagination">
+            <button type="button" class="btn btn-ghost" data-action="admin-applications-previous" disabled>Previous</button>
+            <span id="admin-applications-page-info" aria-live="polite">Page 1</span>
+            <button type="button" class="btn btn-ghost" data-action="admin-applications-next" disabled>Next</button>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -635,7 +770,7 @@
         <ul id="detail-skills" class="skill-list" hidden></ul>
       </div>
       <div class="modal-foot">
-        <p class="demo-label" id="apply-demo-label">Demo action. Applying here does not submit a real application.</p>
+        <p class="demo-label" id="apply-demo-label">Apply using your student account and include a link to your resume.</p>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" id="detail-save" data-action="save" data-id="">
             <span class="bookmark-icon"></span>
@@ -645,6 +780,42 @@
         </div>
         <p id="apply-note" class="demo-note" role="status" hidden></p>
       </div>
+    </div>
+  </div>
+
+  <div class="modal" id="application-modal" hidden>
+    <div class="modal-backdrop" id="application-backdrop"></div>
+    <div class="modal-dialog modal-dialog-sm" id="application-dialog" role="dialog" aria-modal="true" aria-labelledby="application-form-title" tabindex="-1">
+      <div class="modal-head">
+        <h2 id="application-form-title">Apply for this internship</h2>
+        <button type="button" class="icon-btn modal-close" data-action="close-application">
+          <span class="visually-hidden">Close application form</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="application-form" class="modal-body signin-form">
+        <p id="application-internship-name" class="application-internship-name"></p>
+        <div id="application-fields">
+          <div class="field">
+            <label for="application-cover-letter">Cover letter</label>
+            <textarea id="application-cover-letter" name="cover_letter" rows="7" minlength="20" maxlength="5000" required aria-describedby="cover-letter-help"></textarea>
+            <small id="cover-letter-help">Share why this internship fits your interests (20–5,000 characters).</small>
+          </div>
+          <div class="field">
+            <label for="application-resume-url">Resume URL</label>
+            <input id="application-resume-url" name="resume_url" type="url" autocomplete="url" placeholder="https://example.com/my-resume.pdf" required>
+            <small>Use a secure HTTPS link that the recruiter can access.</small>
+          </div>
+        </div>
+        <p id="application-error" class="auth-message" role="alert" hidden></p>
+        <p id="application-success" class="application-success" role="status" tabindex="-1" hidden></p>
+        <div class="application-form-actions">
+          <button type="button" id="application-cancel" class="btn btn-ghost" data-action="close-application">Cancel</button>
+          <button type="submit" id="application-submit" class="btn btn-primary">Submit application</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -660,18 +831,32 @@
           <span class="visually-hidden">Close sign in dialog</span>
         </button>
       </div>
+      <div class="auth-mode-switch" role="group" aria-label="Account action">
+        <button type="button" class="btn btn-ghost" data-auth-mode="login" aria-pressed="true">Sign in</button>
+        <button type="button" class="btn btn-ghost" data-auth-mode="register" aria-pressed="false">Create account</button>
+      </div>
       <form id="signin-form" class="modal-body signin-form">
-        <p class="demo-label">Demo action. InternFlow does not create an account or store this password.</p>
         <div class="field">
           <label for="signin-email">Email</label>
           <input id="signin-email" name="email" type="email" autocomplete="email" required inputmode="email">
         </div>
+        <div class="field" id="signin-role-field" hidden>
+          <label for="signin-role">Account type</label>
+          <select id="signin-role" name="role">
+            <option value="student">Student</option>
+            <option value="recruiter">Recruiter</option>
+          </select>
+        </div>
         <div class="field">
           <label for="signin-password">Password</label>
-          <input id="signin-password" name="password" type="password" autocomplete="current-password" required minlength="6">
+          <input id="signin-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72">
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Continue</button>
-        <p id="signin-success" class="demo-note" role="status" hidden>Signed in for this demo session. No account was created.</p>
+        <div class="field" id="signin-confirm-field" hidden>
+          <label for="signin-confirm-password">Confirm password</label>
+          <input id="signin-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72">
+        </div>
+        <p id="signin-error" class="auth-message" role="alert" hidden></p>
+        <button type="submit" id="signin-submit" class="btn btn-primary btn-block">Sign in</button>
       </form>
     </div>
   </div>

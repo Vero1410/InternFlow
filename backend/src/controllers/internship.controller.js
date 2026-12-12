@@ -39,7 +39,7 @@ async function getInternship(req, res) {
 }
 
 async function createInternship(req, res) {
-  const internship = await internships.create(req.validated.body);
+  const internship = await internships.create(req.validated.body, req.user.id);
   return res.status(201).json({
     success: true,
     message: "Internship created successfully",
@@ -50,7 +50,8 @@ async function createInternship(req, res) {
 async function updateInternship(req, res) {
   const internship = await internships.update(
     req.validated.params.id,
-    req.validated.body
+    req.validated.body,
+    req.user
   );
   if (!internship) {
     throw new AppError("Internship not found", 404, "INTERNSHIP_NOT_FOUND");
@@ -64,7 +65,16 @@ async function updateInternship(req, res) {
 }
 
 async function deleteInternship(req, res) {
-  const internship = await internships.remove(req.validated.params.id);
+  let internship;
+  try {
+    internship = await internships.remove(req.validated.params.id, req.user);
+  } catch (error) {
+    if (["23503", "23001"].includes(error.code) &&
+        error.constraint === "applications_internship_id_fkey") {
+      throw new AppError("Internship has applications and cannot be deleted", 409, "INTERNSHIP_HAS_APPLICATIONS");
+    }
+    throw error;
+  }
   if (!internship) {
     throw new AppError("Internship not found", 404, "INTERNSHIP_NOT_FOUND");
   }

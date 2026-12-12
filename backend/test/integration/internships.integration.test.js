@@ -5,6 +5,9 @@ const { test } = require("node:test");
 const dotenv = require("dotenv");
 
 dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+if (!process.env.JWT_SECRET || Buffer.byteLength(process.env.JWT_SECRET, "utf8") < 32) {
+  process.env.JWT_SECRET = randomUUID().repeat(3);
+}
 
 const app = require("../../src/app");
 const { pool } = require("../../src/config/database");
@@ -40,6 +43,8 @@ test("internship API integration against configured PostgreSQL", async (t) => {
   const createdIds = new Map();
   let fixtures = [];
   let server;
+  let authCookie;
+  let testAccountEmail;
 
   try {
     const missingVariables = REQUIRED_DATABASE_VARIABLES.filter((name) => !process.env[name]);
@@ -49,6 +54,7 @@ test("internship API integration against configured PostgreSQL", async (t) => {
     assert.equal(connection.rows[0].connected, 1, "The configured PostgreSQL database must be reachable.");
 
     const token = randomUUID().replace(/-/g, "");
+    testAccountEmail = `internship-test-${token}@example.test`;
     fixtures = [
       {
         title: `API Integration Role ${token}`,
@@ -91,13 +97,36 @@ test("internship API integration against configured PostgreSQL", async (t) => {
     });
 
     const baseUrl = `http://127.0.0.1:${server.address().port}`;
+    const origin = "http://localhost:5500";
+    const csrfResponse = await fetch(`${baseUrl}/api/auth/csrf`, {
+      headers: { origin }
+    });
+    const csrfBody = await csrfResponse.json();
+    assert.equal(csrfResponse.status, 200);
+    const csrfToken = csrfBody.data.csrfToken;
     async function request(route, options) {
-      const response = await fetch(`${baseUrl}${route}`, options);
+      const requestOptions = Object.assign({}, options || {});
+      requestOptions.headers = Object.assign({}, requestOptions.headers || {});
+      requestOptions.headers.origin = origin;
+      if (!["GET", "HEAD"].includes((requestOptions.method || "GET").toUpperCase())) {
+        requestOptions.headers["x-csrf-token"] = csrfToken;
+      }
+      if (authCookie) requestOptions.headers.cookie = authCookie;
+      const response = await fetch(`${baseUrl}${route}`, requestOptions);
       return {
         status: response.status,
-        body: await response.json()
+        body: await response.json(),
+        setCookie: response.headers.get("set-cookie")
       };
     }
+
+    const accountResponse = await request("/api/auth/register/recruiter", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: testAccountEmail, password: "IntegrationPassword123" })
+    });
+    assertSuccessfulResponse(accountResponse, 201);
+    authCookie = accountResponse.setCookie.split(";")[0];
 
     async function createFixture(fixture) {
       attemptedDescriptions.add(fixture.description);
@@ -285,6 +314,14 @@ test("internship API integration against configured PostgreSQL", async (t) => {
         if (Number(remaining.rows[0].remaining) !== 0) {
           cleanupErrors.push(new Error("Test fixture records remain after cleanup."));
         }
+      } catch (error) {
+        cleanupErrors.push(error);
+      }
+    }
+
+    if (testAccountEmail) {
+      try {
+        await pool.query("DELETE FROM users WHERE email = $1", [testAccountEmail]);
       } catch (error) {
         cleanupErrors.push(error);
       }

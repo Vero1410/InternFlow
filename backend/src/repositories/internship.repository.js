@@ -30,7 +30,7 @@ const EDITABLE_FIELDS = [
 ];
 
 function buildWhere(filters) {
-  const clauses = [];
+  const clauses = ["is_active = TRUE"];
   const values = [];
 
   if (filters.search) {
@@ -80,41 +80,44 @@ async function findAll({ page, limit, search, category, mode, location }) {
 
 async function findById(id) {
   const result = await pool.query(
-    `SELECT ${COLUMNS} FROM internships WHERE id = $1`,
+    `SELECT ${COLUMNS} FROM internships WHERE id = $1 AND is_active = TRUE`,
     [id]
   );
   return result.rows[0] || null;
 }
 
-async function create(internship) {
+async function create(internship, recruiterId) {
   const values = EDITABLE_FIELDS.map((field) => internship[field] ?? null);
   const placeholders = values.map((value, index) => `$${index + 1}`);
   const result = await pool.query(
-    `INSERT INTO internships (${EDITABLE_FIELDS.join(", ")})
-     VALUES (${placeholders.join(", ")})
+    `INSERT INTO internships (${EDITABLE_FIELDS.join(", ")}, recruiter_id)
+     VALUES (${placeholders.join(", ")}, $${values.length + 1})
      RETURNING ${COLUMNS}`,
-    values
+    values.concat(recruiterId)
   );
   return result.rows[0];
 }
 
-async function update(id, internship) {
-  const assignments = EDITABLE_FIELDS.map((field, index) => `${field} = $${index + 2}`);
-  const values = [id].concat(EDITABLE_FIELDS.map((field) => internship[field] ?? null));
+async function update(id, internship, actor) {
+  const assignments = EDITABLE_FIELDS.map((field, index) => `${field} = $${index + 4}`);
+  const values = [id, actor.role, actor.id]
+    .concat(EDITABLE_FIELDS.map((field) => internship[field] ?? null));
   const result = await pool.query(
     `UPDATE internships
      SET ${assignments.join(", ")}, updated_at = CURRENT_TIMESTAMP
-     WHERE id = $1
+     WHERE id = $1 AND ($2::text = 'admin' OR recruiter_id = $3)
      RETURNING ${COLUMNS}`,
     values
   );
   return result.rows[0] || null;
 }
 
-async function remove(id) {
+async function remove(id, actor) {
   const result = await pool.query(
-    "DELETE FROM internships WHERE id = $1 RETURNING id",
-    [id]
+    `DELETE FROM internships
+     WHERE id = $1 AND ($2::text = 'admin' OR recruiter_id = $3)
+     RETURNING id`,
+    [id, actor.role, actor.id]
   );
   return result.rows[0] || null;
 }
