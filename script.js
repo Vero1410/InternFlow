@@ -3,255 +3,21 @@
 
   var STORAGE_KEY = "internflow-saved";
 
-  var INTERNSHIPS = [
-    {
-      id: "wf-razorpay",
-      title: "Frontend Engineering Intern",
-      company: "Razorpay",
-      domain: "Web Development",
-      location: "Bengaluru",
-      internshipType: "Hybrid",
-      duration: "6 months",
-      stipend: "₹40,000 / month",
-      description: "Build accessible payment experiences used by millions of businesses. You will ship interface work with React, partner with design, and learn how a high-scale fintech team reviews, tests, and releases code.",
-      skills: ["React", "TypeScript", "Accessibility", "CSS"],
-      postedDate: "2026-12-02",
-      companyInitials: "RZ"
-    },
-    {
-      id: "wf-freshworks",
-      title: "Full Stack Intern",
-      company: "Freshworks",
-      domain: "Web Development",
-      location: "Chennai",
-      internshipType: "On-site",
-      duration: "4 months",
-      stipend: "₹30,000 / month",
-      description: "Work across a customer-support product, from API endpoints to the interface customers see. You will pair with mentors, write tests, and contribute to a real release train.",
-      skills: ["JavaScript", "Node.js", "REST APIs", "HTML"],
-      postedDate: "2026-11-26",
-      companyInitials: "FW"
-    },
-    {
-      id: "ux-swiggy",
-      title: "Product Design Intern",
-      company: "Swiggy",
-      domain: "UI/UX Design",
-      location: "Bengaluru",
-      internshipType: "Hybrid",
-      duration: "3 months",
-      stipend: "₹35,000 / month",
-      description: "Design flows for discovery and checkout on a consumer product used every day. You will turn research into wireframes, prototype in Figma, and present work in design critique.",
-      skills: ["Figma", "Prototyping", "User Research", "Visual Design"],
-      postedDate: "2026-12-04",
-      companyInitials: "SW"
-    },
-    {
-      id: "ux-atlassian",
-      title: "UX Research Intern",
-      company: "Atlassian",
-      domain: "UI/UX Design",
-      location: "Remote",
-      internshipType: "Remote",
-      duration: "3 months",
-      stipend: "₹28,000 / month",
-      description: "Plan and run studies that help product teams understand how people collaborate. You will draft discussion guides, synthesize interviews, and share findings that influence roadmap decisions.",
-      skills: ["User Interviews", "Usability Testing", "Synthesis", "Writing"],
-      postedDate: "2026-11-18",
-      companyInitials: "AT"
-    },
-    {
-      id: "ds-flipkart",
-      title: "Data Analyst Intern",
-      company: "Flipkart",
-      domain: "Data Science",
-      location: "Bengaluru",
-      internshipType: "On-site",
-      duration: "6 months",
-      stipend: "₹32,000 / month",
-      description: "Analyze marketplace trends and help category teams make clearer decisions. You will write SQL, build dashboards, and explain what the numbers mean to partners who are not analysts.",
-      skills: ["SQL", "Python", "Tableau", "Statistics"],
-      postedDate: "2026-11-30",
-      companyInitials: "FK"
-    },
-    {
-      id: "ds-mastercard",
-      title: "Data Science Intern",
-      company: "Mastercard",
-      domain: "Data Science",
-      location: "Pune",
-      internshipType: "Hybrid",
-      duration: "5 months",
-      stipend: "₹42,000 / month",
-      description: "Explore transaction patterns that help product teams spot friction. You will build features in Python, check them with analysts, and present a short readout at the end of the term.",
-      skills: ["Python", "Pandas", "Feature Engineering", "Communication"],
-      postedDate: "2026-11-20",
-      companyInitials: "MC"
-    },
-    {
-      id: "ai-nvidia",
-      title: "Machine Learning Intern",
-      company: "NVIDIA",
-      domain: "Artificial Intelligence",
-      location: "Pune",
-      internshipType: "Hybrid",
-      duration: "6 months",
-      stipend: "₹50,000 / month",
-      description: "Experiment with models that improve developer tools and graphics workflows. You will clean datasets, train baselines, and document what improved and what did not.",
-      skills: ["Python", "PyTorch", "Machine Learning", "Experimentation"],
-      postedDate: "2026-12-01",
-      companyInitials: "NV"
-    },
-    {
-      id: "ai-google",
-      title: "AI Research Intern",
-      company: "Google",
-      domain: "Artificial Intelligence",
-      location: "Hyderabad",
-      internshipType: "On-site",
-      duration: "3 months",
-      stipend: "₹60,000 / month",
-      description: "Support a research team exploring practical applications of large language models. You will reproduce papers, run evaluations, and write clear notes on results and limitations.",
-      skills: ["Python", "NLP", "Evaluation", "Research Writing"],
-      postedDate: "2026-11-21",
-      companyInitials: "GO"
-    },
-    {
-      id: "cy-paloalto",
-      title: "Security Analyst Intern",
-      company: "Palo Alto Networks",
-      domain: "Cybersecurity",
-      location: "Remote",
-      internshipType: "Remote",
-      duration: "4 months",
-      stipend: "₹38,000 / month",
-      description: "Help the detection team review alerts and improve playbooks. You will learn how analysts triage incidents, document evidence, and communicate risk without alarmism.",
-      skills: ["Threat Analysis", "SIEM", "Networking", "Documentation"],
-      postedDate: "2026-12-06",
-      companyInitials: "PA"
-    },
-    {
-      id: "cy-crowdstrike",
-      title: "Cyber Defense Intern",
-      company: "CrowdStrike",
-      domain: "Cybersecurity",
-      location: "Gurugram",
-      internshipType: "On-site",
-      duration: "3 months",
-      stipend: "₹30,000 / month",
-      description: "Support threat hunters who investigate suspicious activity. You will learn endpoint telemetry, write structured findings, and practice careful, evidence-based communication.",
-      skills: ["Endpoint Security", "Log Analysis", "Python", "Reporting"],
-      postedDate: "2026-11-24",
-      companyInitials: "CS"
-    },
-    {
-      id: "cl-amazon",
-      title: "Cloud Engineer Intern",
-      company: "Amazon",
-      domain: "Cloud Computing",
-      location: "Hyderabad",
-      internshipType: "On-site",
-      duration: "6 months",
-      stipend: "₹45,000 / month",
-      description: "Assist a platform team that runs services on AWS. You will write infrastructure as code, watch deployments, and practice the operational habits of a cloud team.",
-      skills: ["AWS", "Linux", "Terraform", "Monitoring"],
-      postedDate: "2026-11-15",
-      companyInitials: "AZ"
-    },
-    {
-      id: "cl-microsoft",
-      title: "Cloud Infrastructure Intern",
-      company: "Microsoft",
-      domain: "Cloud Computing",
-      location: "Noida",
-      internshipType: "Hybrid",
-      duration: "6 months",
-      stipend: "₹48,000 / month",
-      description: "Work with engineers who operate Azure services for enterprise customers. You will automate routine checks, improve runbooks, and shadow on-call reviews.",
-      skills: ["Azure", "PowerShell", "CI/CD", "Networking"],
-      postedDate: "2026-11-12",
-      companyInitials: "MS"
-    },
-    {
-      id: "jv-oracle",
-      title: "Java Backend Intern",
-      company: "Oracle",
-      domain: "Java Development",
-      location: "Bengaluru",
-      internshipType: "Hybrid",
-      duration: "5 months",
-      stipend: "₹36,000 / month",
-      description: "Contribute to backend services that other product teams depend on. You will work in Java, review pull requests, and learn how reliable APIs are designed and tested.",
-      skills: ["Java", "Spring Boot", "SQL", "Unit Testing"],
-      postedDate: "2026-11-28",
-      companyInitials: "OR"
-    },
-    {
-      id: "jv-infosys",
-      title: "Spring Boot Intern",
-      company: "Infosys",
-      domain: "Java Development",
-      location: "Pune",
-      internshipType: "On-site",
-      duration: "6 months",
-      stipend: "₹22,000 / month",
-      description: "Join a delivery team building enterprise services for a banking client. You will implement API endpoints, fix defects, and follow a structured code-review process.",
-      skills: ["Java", "Spring Boot", "REST APIs", "Git"],
-      postedDate: "2026-11-09",
-      companyInitials: "IN"
-    },
-    {
-      id: "mk-zerodha",
-      title: "Growth Marketing Intern",
-      company: "Zerodha",
-      domain: "Digital Marketing",
-      location: "Remote",
-      internshipType: "Remote",
-      duration: "3 months",
-      stipend: "₹20,000 / month",
-      description: "Help explain investing clearly to first-time customers. You will draft campaigns, read performance data, and learn how a product-led company thinks about trust and education.",
-      skills: ["Content Writing", "SEO", "Analytics", "Campaigns"],
-      postedDate: "2026-12-03",
-      companyInitials: "ZE"
-    },
-    {
-      id: "mk-hubspot",
-      title: "Content and SEO Intern",
-      company: "HubSpot",
-      domain: "Digital Marketing",
-      location: "Remote",
-      internshipType: "Remote",
-      duration: "3 months",
-      stipend: "₹18,000 / month",
-      description: "Research topics, outline articles, and help pages rank for queries students and small teams actually search. You will learn editorial standards and how search intent shapes a content calendar.",
-      skills: ["SEO", "Editing", "Keyword Research", "CMS"],
-      postedDate: "2026-12-05",
-      companyInitials: "HS"
-    },
-    {
-      id: "wf-phonepe",
-      title: "Mobile Web Intern",
-      company: "PhonePe",
-      domain: "Web Development",
-      location: "Bengaluru",
-      internshipType: "On-site",
-      duration: "4 months",
-      stipend: "₹34,000 / month",
-      description: "Improve web flows that help people pay, save, and track spending. You will focus on performance, responsive layout, and the small details that make a financial product feel reliable.",
-      skills: ["JavaScript", "Responsive CSS", "Performance", "React"],
-      postedDate: "2026-12-07",
-      companyInitials: "PP"
-    }
-  ];
-
   var state = {
     internships: [],
     query: "",
     domain: "all",
+    mode: "all",
+    location: "all",
     savedOnly: false,
     savedIds: new Set(),
     showAll: false,
     status: "loading",
+    filterOptionsReady: false,
+    lastLoadedKey: null,
+    currentRequestKey: null,
+    requestController: null,
+    requestPromise: null,
     activeId: null,
     modalTrigger: null,
     signInTrigger: null,
@@ -259,7 +25,7 @@
   };
 
   var loadToken = 0;
-  var simulateError = new URLSearchParams(window.location.search).get("error") === "1";
+  var searchTimer = 0;
   var toastTimer = 0;
   var navSpyFrame = 0;
   var mobileQuery = window.matchMedia("(max-width: 767px)");
@@ -291,7 +57,11 @@
     els.listingSearch = document.getElementById("listing-search");
     els.listingClear = document.getElementById("listing-clear");
     els.domainSelect = document.getElementById("domain-filter");
+    els.modeSelect = document.getElementById("mode-filter");
+    els.locationSelect = document.getElementById("location-filter");
     els.domainField = document.getElementById("domain-field");
+    els.modeField = document.getElementById("mode-field");
+    els.locationField = document.getElementById("location-field");
     els.searchField = document.getElementById("search-field");
     els.viewAll = document.getElementById("view-all");
     els.viewSaved = document.getElementById("view-saved");
@@ -317,6 +87,7 @@
     els.detailStipend = document.getElementById("detail-stipend");
     els.detailPosted = document.getElementById("detail-posted");
     els.detailDescription = document.getElementById("detail-description");
+    els.detailSkillsTitle = document.getElementById("detail-skills-title");
     els.detailSkills = document.getElementById("detail-skills");
     els.detailSave = document.getElementById("detail-save");
     els.applyBtn = document.getElementById("apply-btn");
@@ -335,7 +106,7 @@
   function bindEvents() {
     els.heroForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      setQuery(els.heroSearch.value, "hero");
+      setQuery(els.heroSearch.value, true);
       if (state.status !== "ready") return;
       els.opportunities.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
       els.resultCount.focus();
@@ -343,18 +114,29 @@
 
     els.filterForm.addEventListener("submit", function (event) {
       event.preventDefault();
+      setQuery(els.listingSearch.value, true);
     });
 
     els.heroSearch.addEventListener("input", function () {
-      setQuery(els.heroSearch.value, "hero");
+      setQuery(els.heroSearch.value);
     });
 
     els.listingSearch.addEventListener("input", function () {
-      setQuery(els.listingSearch.value, "listing");
+      setQuery(els.listingSearch.value);
     });
 
     els.domainSelect.addEventListener("change", function () {
       filterByDomain(els.domainSelect.value);
+    });
+
+    els.modeSelect.addEventListener("change", function () {
+      state.mode = els.modeSelect.value || "all";
+      loadInternshipData();
+    });
+
+    els.locationSelect.addEventListener("change", function () {
+      state.location = els.locationSelect.value || "all";
+      loadInternshipData();
     });
 
     els.viewAll.addEventListener("click", function () {
@@ -417,94 +199,163 @@
   }
 
   function loadInternshipData() {
+    var filters = getApiFilters();
+    var requestKey = JSON.stringify(filters);
+    if (state.requestPromise && state.currentRequestKey === requestKey) {
+      return state.requestPromise;
+    }
+    if (state.status === "ready" && state.lastLoadedKey === requestKey) {
+      renderBoard();
+      return Promise.resolve();
+    }
+
+    if (state.requestController) state.requestController.abort();
+    var controller = new AbortController();
     var token = ++loadToken;
-    showLoadingState();
-    return wait(prefersReducedMotion() ? 40 : 650).then(function () {
-      if (token !== loadToken) return;
-      try {
-        if (simulateError) {
-          simulateError = false;
-          throw new Error("Unable to load internship listings.");
+    var initialLoad = state.status !== "ready";
+    state.currentRequestKey = requestKey;
+    state.requestController = controller;
+
+    if (initialLoad) {
+      showLoadingState();
+    } else {
+      renderActiveFilters();
+      updateClearFiltersButton();
+      updateSavedView();
+      els.board.setAttribute("aria-busy", "true");
+      els.resultCount.textContent = "Updating internships.";
+      els.boardToggle.hidden = true;
+      els.boardToggleWrap.hidden = true;
+    }
+
+    state.requestPromise = window.InternFlowApi.getInternships(filters, controller.signal)
+      .then(function (records) {
+        if (token !== loadToken) return;
+        state.internships = mapInternships(records);
+        if (!state.filterOptionsReady && !hasServerFilters(filters)) {
+          populateFilterOptions(state.internships);
+          pruneSavedIds();
+          state.filterOptionsReady = true;
         }
-        var data = assertInternshipData(INTERNSHIPS);
-        state.internships = data.slice().sort(function (a, b) {
-          return b.postedDate.localeCompare(a.postedDate);
-        });
-        pruneSavedIds();
+        state.lastLoadedKey = requestKey;
         state.status = "ready";
         setControlsEnabled(true);
         els.filterForm.hidden = false;
         renderBoard();
-      } catch (error) {
+      })
+      .catch(function (error) {
+        if (token !== loadToken || error.name === "AbortError") return;
         state.status = "error";
-        state.internships = [];
         setControlsEnabled(false);
-        showErrorState();
-      }
-    });
-  }
-
-  function assertInternshipData(list) {
-    var required = ["id", "title", "company", "domain", "location", "internshipType", "duration", "stipend", "description", "skills", "postedDate", "companyInitials"];
-    var ids = new Set();
-    if (!Array.isArray(list) || list.length < 12) {
-      throw new Error("Internship data is unavailable.");
-    }
-    list.forEach(function (item) {
-      required.forEach(function (key) {
-        if (item[key] === undefined || item[key] === null || item[key] === "") {
-          throw new Error("Incomplete internship data.");
-        }
+        showErrorState(getRequestErrorMessage(error));
+      })
+      .finally(function () {
+        if (token !== loadToken) return;
+        state.currentRequestKey = null;
+        state.requestController = null;
+        state.requestPromise = null;
       });
-      if (!Array.isArray(item.skills) || item.skills.length === 0) {
-        throw new Error("Incomplete internship data.");
-      }
-      if (ids.has(item.id)) throw new Error("Duplicate internship id.");
-      if (Number.isNaN(Date.parse(item.postedDate))) throw new Error("Invalid posted date.");
-      ids.add(item.id);
-    });
-    return list;
+
+    return state.requestPromise;
   }
 
-  function wait(ms) {
-    return new Promise(function (resolve) {
-      window.setTimeout(resolve, ms);
+  function getApiFilters() {
+    return {
+      search: state.query.trim(),
+      category: state.domain,
+      mode: state.mode,
+      location: state.location
+    };
+  }
+
+  function hasServerFilters(filters) {
+    return Object.keys(filters).some(function (key) {
+      return filters[key] && filters[key] !== "all";
     });
+  }
+
+  function mapInternships(records) {
+    if (!Array.isArray(records)) throw new Error("The internship service returned an unexpected response.");
+    var ids = new Set();
+    return records.map(function (record) {
+      if (!record || record.id === undefined || record.id === null ||
+          !record.title || !record.company || !record.location ||
+          !record.mode || !record.category || !record.created_at) {
+        throw new Error("The internship service returned an incomplete record.");
+      }
+
+      var id = String(record.id);
+      var postedDate = String(record.created_at).slice(0, 10);
+      if (ids.has(id)) throw new Error("The internship service returned duplicate records.");
+      if (Number.isNaN(Date.parse(postedDate))) {
+        throw new Error("The internship service returned an invalid posting date.");
+      }
+      ids.add(id);
+
+      return {
+        id: id,
+        title: String(record.title),
+        company: String(record.company),
+        domain: String(record.category),
+        location: String(record.location),
+        internshipType: String(record.mode),
+        duration: record.duration || "Not specified",
+        stipend: record.stipend || "Not specified",
+        description: record.description || "No description provided.",
+        skills: Array.isArray(record.skills) ? record.skills.filter(function (skill) {
+          return typeof skill === "string" && skill.trim();
+        }) : [],
+        postedDate: postedDate,
+        companyInitials: getCompanyInitials(record.company)
+      };
+    });
+  }
+
+  function getCompanyInitials(company) {
+    var words = String(company).trim().split(/\s+/);
+    var initials = words.slice(0, 2).map(function (word) {
+      return word.charAt(0);
+    }).join("").toUpperCase();
+    return initials || "?";
+  }
+
+  function populateFilterOptions(internships) {
+    var categories = internships.map(function (item) { return item.domain; });
+    var locations = internships.map(function (item) { return item.location; });
+    populateSelect(els.domainSelect, "All Domains", categories);
+    populateSelect(els.locationSelect, "All Locations", locations);
+  }
+
+  function populateSelect(select, allLabel, values) {
+    var selectedValue = select.value || "all";
+    var uniqueValues = Array.from(new Set(values)).sort(function (a, b) {
+      return a.localeCompare(b);
+    });
+    select.replaceChildren();
+
+    var allOption = document.createElement("option");
+    allOption.value = "all";
+    allOption.textContent = allLabel;
+    select.appendChild(allOption);
+
+    uniqueValues.forEach(function (value) {
+      var option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      select.appendChild(option);
+    });
+
+    select.value = uniqueValues.indexOf(selectedValue) === -1 ? "all" : selectedValue;
   }
 
   function getVisibleInternships() {
-    var byDomain = filterDomainList(state.internships, state.domain);
-    var bySaved = filterSaved(byDomain);
-    return searchInternships(bySaved, state.query);
-  }
-
-  function searchInternships(list, query) {
-    var q = query.trim().toLowerCase();
-    if (!q) return list.slice();
-    return list.filter(function (item) {
-      var haystack = [
-        item.title,
-        item.company,
-        item.domain,
-        item.location,
-        item.internshipType,
-        item.skills.join(" ")
-      ].join(" ").toLowerCase();
-      return haystack.indexOf(q) !== -1;
-    });
+    return filterSaved(state.internships);
   }
 
   function filterByDomain(domain) {
     state.domain = domain || "all";
     els.domainSelect.value = state.domain;
-    renderBoard();
-  }
-
-  function filterDomainList(list, domain) {
-    if (!domain || domain === "all") return list.slice();
-    return list.filter(function (item) {
-      return item.domain === domain;
-    });
+    loadInternshipData();
   }
 
   function filterSaved(list) {
@@ -517,7 +368,8 @@
   function renderBoard(animateReveal) {
     if (state.status !== "ready") return;
     var results = getVisibleInternships();
-    var hasFilters = state.query.trim() !== "" || state.domain !== "all" || state.savedOnly;
+    var hasFilters = state.query.trim() !== "" || state.domain !== "all" ||
+      state.mode !== "all" || state.location !== "all" || state.savedOnly;
     var visibleResults = !hasFilters && !state.showAll ? results.slice(0, 6) : results;
     updateResultCount(results.length, state.internships.length);
     updateSavedView();
@@ -529,8 +381,12 @@
     els.boardToggle.textContent = state.showAll ? "Show Less" : "Show More";
     els.boardToggle.setAttribute("aria-expanded", String(state.showAll));
     els.domainSelect.value = state.domain;
+    els.modeSelect.value = state.mode;
+    els.locationSelect.value = state.location;
     els.searchField.classList.toggle("is-filtered", state.query.trim() !== "");
     els.domainField.classList.toggle("is-filtered", state.domain !== "all");
+    els.modeField.classList.toggle("is-filtered", state.mode !== "all");
+    els.locationField.classList.toggle("is-filtered", state.location !== "all");
     if (results.length === 0) showEmptyState();
     else renderInternshipCards(visibleResults, animateReveal);
   }
@@ -540,6 +396,11 @@
     els.board.setAttribute("aria-busy", "false");
     els.board.innerHTML = list.map(function (item, index) {
       var saved = state.savedIds.has(item.id);
+      var skillsMarkup = item.skills.length
+        ? '<ul class="skill-list">' + item.skills.map(function (skill) {
+            return "<li>" + escapeHtml(skill) + "</li>";
+          }).join("") + "</ul>"
+        : '<ul class="skill-list" aria-hidden="true"></ul>';
       return (
         '<article class="job-card' + (saved ? " is-saved" : "") + (animateReveal && index >= 6 ? " is-revealed" : "") + '" aria-labelledby="title-' + escapeHtml(item.id) + '">' +
           '<div class="job-card-top">' +
@@ -557,9 +418,7 @@
             "<li>" + icon("cash") + "<span>" + escapeHtml(item.stipend) + "</span></li>" +
           "</ul>" +
           '<p class="job-desc">' + escapeHtml(item.description) + "</p>" +
-          '<ul class="skill-list">' + item.skills.map(function (skill) {
-            return "<li>" + escapeHtml(skill) + "</li>";
-          }).join("") + "</ul>" +
+          skillsMarkup +
           '<div class="job-card-bottom">' +
             '<time datetime="' + escapeHtml(item.postedDate) + '">Posted ' + escapeHtml(formatPosted(item.postedDate)) + "</time>" +
             '<div class="job-actions">' +
@@ -616,7 +475,7 @@
       "</div>";
   }
 
-  function showErrorState() {
+  function showErrorState(message) {
     els.filterForm.hidden = true;
     els.activeFilters.hidden = true;
     els.boardToggle.hidden = true;
@@ -634,9 +493,22 @@
           '<path d="M32 44h.1"></path>' +
         "</svg>" +
         "<h3>Something went wrong.</h3>" +
-        "<p>Internship listings could not be loaded. You can try again.</p>" +
+        "<p>" + escapeHtml(message || "Internship listings could not be loaded. Try again.") + "</p>" +
         '<button type="button" class="btn btn-primary" data-action="retry">Retry</button>' +
       "</div>";
+  }
+
+  function getRequestErrorMessage(error) {
+    if (error && Array.isArray(error.errors) && error.errors.length) {
+      var details = error.errors.map(function (entry) {
+        if (!entry || !entry.message) return "";
+        return entry.field ? entry.field + ": " + entry.message : entry.message;
+      }).filter(Boolean);
+      if (details.length) return (error.message || "The request was rejected.") + " " + details.join("; ");
+    }
+    return error && error.message
+      ? error.message
+      : "Internship listings could not be loaded. Try again.";
   }
 
   function updateResultCount(visible, total) {
@@ -674,7 +546,13 @@
       chips.push({ key: "query", label: "Search: " + state.query.trim() });
     }
     if (state.domain !== "all") {
-      chips.push({ key: "domain", label: state.domain });
+      chips.push({ key: "domain", label: "Domain: " + state.domain });
+    }
+    if (state.mode !== "all") {
+      chips.push({ key: "mode", label: "Mode: " + state.mode });
+    }
+    if (state.location !== "all") {
+      chips.push({ key: "location", label: "Location: " + state.location });
     }
     if (state.savedOnly) {
       chips.push({ key: "saved", label: "Saved only" });
@@ -696,7 +574,8 @@
   }
 
   function updateClearFiltersButton() {
-    var active = state.query.trim() !== "" || state.domain !== "all" || state.savedOnly;
+    var active = state.query.trim() !== "" || state.domain !== "all" ||
+      state.mode !== "all" || state.location !== "all" || state.savedOnly;
     els.clearFilters.disabled = !active;
   }
 
@@ -705,36 +584,53 @@
     els.listingClear.hidden = els.listingSearch.value.length === 0;
   }
 
-  function setQuery(value, source) {
-    state.query = value;
-    if (els.heroSearch.value !== value) els.heroSearch.value = value;
-    if (els.listingSearch.value !== value) els.listingSearch.value = value;
+  function setQuery(value, immediate) {
+    state.query = String(value || "").slice(0, 100);
+    if (els.heroSearch.value !== state.query) els.heroSearch.value = state.query;
+    if (els.listingSearch.value !== state.query) els.listingSearch.value = state.query;
     updateClearSearchVisibility();
-    if (state.status === "ready") renderBoard();
+    if (state.status !== "ready") return;
+    renderActiveFilters();
+    updateClearFiltersButton();
+    window.clearTimeout(searchTimer);
+    if (immediate) {
+      loadInternshipData();
+    } else {
+      searchTimer = window.setTimeout(loadInternshipData, 300);
+    }
   }
 
   function clearAllFilters() {
     state.domain = "all";
+    state.mode = "all";
+    state.location = "all";
     state.savedOnly = false;
     state.showAll = false;
     els.domainSelect.value = "all";
-    setQuery("", "clear");
-    if (state.status === "ready" && els.listingSearch.value === "") {
-      renderBoard();
-    }
+    els.modeSelect.value = "all";
+    els.locationSelect.value = "all";
+    setQuery("", true);
   }
 
   function removeFilter(key) {
     if (key === "query") {
-      setQuery("", "chip");
+      setQuery("", true);
       return;
     }
     if (key === "domain") {
       state.domain = "all";
       els.domainSelect.value = "all";
     }
+    if (key === "mode") {
+      state.mode = "all";
+      els.modeSelect.value = "all";
+    }
+    if (key === "location") {
+      state.location = "all";
+      els.locationSelect.value = "all";
+    }
     if (key === "saved") state.savedOnly = false;
-    renderBoard();
+    loadInternshipData();
   }
 
   function setControlsEnabled(enabled) {
@@ -781,6 +677,8 @@
     els.detailPosted.textContent = formatPosted(item.postedDate);
     els.detailDescription.textContent = item.description;
     els.detailSkills.replaceChildren();
+    els.detailSkillsTitle.hidden = item.skills.length === 0;
+    els.detailSkills.hidden = item.skills.length === 0;
     item.skills.forEach(function (skill) {
       var li = document.createElement("li");
       li.textContent = skill;
@@ -945,7 +843,7 @@
     }
     if (action === "clear-search") {
       var input = document.getElementById(actionEl.dataset.target);
-      setQuery("", "clear");
+      setQuery("", true);
       if (input) input.focus();
       return;
     }

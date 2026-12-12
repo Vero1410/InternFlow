@@ -64,7 +64,7 @@
                 </svg>
               </span>
               <label class="visually-hidden" for="hero-search">Search by role, company, or keyword</label>
-              <input id="hero-search" name="q" type="search" placeholder="Search by role, company, or keyword..." autocomplete="off" enterkeyhint="search" disabled>
+              <input id="hero-search" name="q" type="search" maxlength="100" placeholder="Search by role, company, or keyword..." autocomplete="off" enterkeyhint="search" disabled>
               <button type="button" id="hero-clear" class="icon-btn" data-action="clear-search" data-target="hero-search" hidden>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                   <path d="M6 6l12 12M18 6L6 18"></path>
@@ -184,7 +184,7 @@
                   <path d="M16 16.5L20 20.5"></path>
                 </svg>
               </span>
-              <input id="listing-search" type="search" placeholder="Search by role, company, or keyword..." autocomplete="off" enterkeyhint="search">
+              <input id="listing-search" type="search" maxlength="100" placeholder="Search by role, company, or keyword..." autocomplete="off" enterkeyhint="search">
               <button type="button" id="listing-clear" class="icon-btn" data-action="clear-search" data-target="listing-search" hidden>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                   <path d="M6 6l12 12M18 6L6 18"></path>
@@ -207,6 +207,27 @@
                 <option value="Cloud Computing">Cloud Computing</option>
                 <option value="Java Development">Java Development</option>
                 <option value="Digital Marketing">Digital Marketing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="mode-field">
+            <label for="mode-filter">Mode</label>
+            <div class="select-wrap">
+              <select id="mode-filter">
+                <option value="all">All Modes</option>
+                <option value="On-site">On-site</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="location-field">
+            <label for="location-filter">Location</label>
+            <div class="select-wrap">
+              <select id="location-filter">
+                <option value="all">All Locations</option>
               </select>
             </div>
           </div>
@@ -610,8 +631,8 @@
         </dl>
         <h3>About this role</h3>
         <p id="detail-description"></p>
-        <h3>Skills you will use</h3>
-        <ul id="detail-skills" class="skill-list"></ul>
+        <h3 id="detail-skills-title" hidden>Skills you will use</h3>
+        <ul id="detail-skills" class="skill-list" hidden></ul>
       </div>
       <div class="modal-foot">
         <p class="demo-label" id="apply-demo-label">Demo action. Applying here does not submit a real application.</p>
@@ -661,6 +682,7 @@
     <p class="noscript">InternFlow needs JavaScript to load internship listings in this browser.</p>
   </noscript>
 
+  <script src="api.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

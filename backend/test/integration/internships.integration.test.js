@@ -193,13 +193,15 @@ test("internship API integration against configured PostgreSQL", async (t) => {
       assert.notEqual(firstPage.body.data.internships[0].id, secondPage.body.data.internships[0].id);
     });
 
-    await t.test("search matches both title and company", async () => {
-      const titleResult = await request(`/api/internships?search=${encodeURIComponent(fixtures[0].title)}`);
-      const companyResult = await request(`/api/internships?search=${encodeURIComponent(fixtures[0].company)}`);
-      assert.equal(titleResult.body.data.totalRecords, 1);
-      assert.equal(companyResult.body.data.totalRecords, 1);
-      assert.equal(titleResult.body.data.internships[0].id, createdIds.get(fixtures[0].description));
-      assert.equal(companyResult.body.data.internships[0].id, createdIds.get(fixtures[0].description));
+    await t.test("search matches role, company, category, mode, and location", async () => {
+      const fixture = fixtures[0];
+      const id = createdIds.get(fixture.description);
+      const searchValues = [fixture.title, fixture.company, fixture.category, fixture.mode, fixture.location];
+      for (const value of searchValues) {
+        const response = await request(`/api/internships?search=${encodeURIComponent(value)}`);
+        assertSuccessfulResponse(response, 200);
+        assert.ok(response.body.data.internships.some((internship) => internship.id === id));
+      }
     });
 
     await t.test("category, mode, and location filters work together", async () => {

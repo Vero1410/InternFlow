@@ -144,6 +144,7 @@ Explore the deployed version of **InternFlow**:
 🔗 **[Visit InternFlow – Live Website](https://vero1410.github.io/InternFlow/)**
 
 The project is deployed using **GitHub Pages** and is accessible directly through your browser.
+
 ---
 
 *Developed with dedication as part of my internship learning journey.*
@@ -289,7 +290,7 @@ List query parameters:
 |---|---|
 | `page` | 1-based page number; defaults to `1` |
 | `limit` | Results per page, from `1` to `100`; defaults to `20` |
-| `search` | Case-insensitive partial search in title and company |
+| `search` | Case-insensitive partial search in title, company, category, mode, and location |
 | `category` | Exact category filter |
 | `mode` | Exact mode filter: `On-site`, `Remote`, or `Hybrid` |
 | `location` | Exact location filter |
@@ -374,3 +375,54 @@ PUT accepts the same complete body shape as POST. It replaces the editable field
 ```
 
 Common statuses are `200` for successful reads, updates, and deletes; `201` for creation; `400` for invalid input; `404` for missing records; and `500` for unexpected server or database errors. `/api/health` returns `200` when PostgreSQL is reachable and `503` when it is unavailable.
+
+## Task 3: Frontend and API integration
+
+The Explore Internships board loads records from `GET /api/internships`. Search, domain, mode, and location controls use the API query parameters; the browser requests every results page so the existing card expansion and saved filters operate on the complete matching set. Saved internships remain in browser storage.
+
+`api.js` centralizes the API base URL, which defaults to `http://localhost:3000/api`. To use another API origin, define `window.INTERNFLOW_API_BASE_URL` before loading `api.js`. The frontend contains no database credentials.
+
+For local development, start the backend with `npm run dev` from `backend/` and serve the repository root over HTTP at `http://localhost:5500` (for example, with the VS Code Live Server extension). This origin must match `CORS_ORIGIN` in `backend/.env`; opening `index.html` directly as a `file://` URL is not supported by the browser's CORS rules.
+
+The Sign In and Apply Now actions remain demo-only because the backend does not provide authentication or application-submission endpoints.
+
+### Frontend/backend architecture
+
+The existing static frontend remains responsible for rendering and browser interactions. `api.js` is its single API client and reads from the Express `/api/internships` endpoint; the API base URL can be overridden with `window.INTERNFLOW_API_BASE_URL`. Database credentials stay on the backend in its environment configuration and are never sent to the browser.
+
+The client follows the API's pagination metadata and loads all pages (up to 100 records per request) so the board can retain its existing six-card initial view, Show More/Show Less behavior, and saved-internship view. API fields are adapted to the existing card model: `category` becomes the displayed domain, `mode` becomes the internship type, and `created_at` supplies the posted date. The backend does not provide skills, so the frontend does not invent them.
+
+### Search and filtering
+
+Search is debounced while typing and submitted immediately from either search form. It is limited to 100 characters to match backend validation. The API performs case-insensitive partial matching across title, company, category, mode, and location. The Domain, Mode, and Location controls send their corresponding API query parameters; category and location options are populated from fetched records. Saved internships remain a local browser filter and can be combined with the API filters. Clear filters resets search, domain, mode, location, and the saved-only view.
+
+When any API filter is active, all matching records are shown rather than applying the unfiltered six-card limit.
+
+### Loading, empty, error, and retry states
+
+- The board shows skeleton cards during its initial request and an updating status during filter requests.
+- A successful request with no matches displays an empty state and a clear-filters action.
+- Failed or unreadable API responses display a safe, user-facing message and a Retry button. The API client handles network failures, checks the response envelope, and discards stale requests when filters change.
+
+### Validation and security handling
+
+- Search input length matches the API's 100-character validation limit; API request validation remains authoritative.
+- Internship text from the API is escaped before insertion into card HTML; modal details use text content.
+- API queries use query parameters only. No database credentials or secrets are placed in frontend files.
+- The backend uses Zod validation, parameterized SQL, environment-based database credentials, and the configured CORS origin. Keep `backend/.env` local and use `.env.example` only as a placeholder template.
+- Sign In and Apply Now remain demo-only; no authentication or application-submission endpoint exists.
+
+### Task 3 validation results
+
+- **Browser integration:** Passed against the running frontend, Express API, and configured PostgreSQL database. Verified 10 records loaded; six cards initially; Show More displayed all 10 and Show Less returned to six; search returned three matching records; category, mode, and location filters returned matching records; saved and clear filters worked; no-match empty state appeared; backend-unavailable error and Retry worked after restoring the service; desktop and mobile toolbar layouts fit their viewports.
+- **JavaScript syntax:** Passed `node --check script.js` and `node --check api.js`.
+- **PostgreSQL integration suite:** Passed, 15 tests and 0 failures, including CRUD, validation, pagination, search, and filters.
+- **Whitespace check:** Passed `git diff --check`.
+
+### Security checklist
+
+- [x] No database credentials are included in frontend code.
+- [x] Local database credentials belong in the ignored `backend/.env`; keep that file untracked.
+- [x] Browser requests use the configured API origin; do not replace the restricted CORS origin with a wildcard for deployment.
+- [x] API input validation and parameterized database queries remain enabled.
+- [x] Sign-in and application actions are clearly demo-only and do not claim to submit user data.

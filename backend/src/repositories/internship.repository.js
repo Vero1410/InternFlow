@@ -36,7 +36,11 @@ function buildWhere(filters) {
   if (filters.search) {
     values.push(`%${filters.search}%`);
     const placeholder = `$${values.length}`;
-    clauses.push(`(title ILIKE ${placeholder} OR company ILIKE ${placeholder})`);
+    clauses.push(
+      `(title ILIKE ${placeholder} OR company ILIKE ${placeholder}
+       OR category ILIKE ${placeholder} OR mode ILIKE ${placeholder}
+       OR location ILIKE ${placeholder})`
+    );
   }
 
   ["category", "mode", "location"].forEach((field) => {
